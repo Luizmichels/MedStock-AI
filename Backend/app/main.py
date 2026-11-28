@@ -27,8 +27,6 @@ from app.routers import (
     exportacoes_routers,
 )
 
-#teste pr
-
 # JSON em produção lido no CloudWatch
 configurar_logs(json_=settings.AMBIENTE == "producao", versao=settings.VERSAO)
 

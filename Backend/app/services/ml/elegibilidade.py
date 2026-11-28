@@ -1,7 +1,7 @@
 """Elegibilidade de itens para previsão funções puras.
 
 Itens com histórico mensal abaixo do mínimo são omitidos do treino e devolvidos
-com o motivo, para alimentar o aviso do FA03.
+com o motivo, para alimentar o aviso.
 """
 
 from dataclasses import dataclass
