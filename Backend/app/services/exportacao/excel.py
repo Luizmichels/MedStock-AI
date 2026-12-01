@@ -12,7 +12,7 @@ from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.worksheet import Worksheet
 
-from app.services.exportacao.dados import CASAS_DECIMAIS, COLUNAS_MOEDA, Relatorio
+from app.services.exportacao.dados import COLUNAS_MOEDA, Relatorio, casas_decimais
 from app.services.exportacao.pdf import ContextoExportacao
 
 _NAVY = "0A2540"
@@ -39,8 +39,8 @@ def _formatar_tabela(ws: Worksheet, df: pd.DataFrame) -> None:
         maior = max([len(str(coluna))] + [len(str(v)) for v in df[coluna].head(500)])
         ws.column_dimensions[letra].width = min(max(maior + 2, 9), 60)
 
-        if coluna in CASAS_DECIMAIS:
-            casas = CASAS_DECIMAIS[coluna]
+        casas = casas_decimais(coluna)
+        if casas is not None:
             formato = "#,##0" + ("." + "0" * casas if casas else "")
             if coluna in COLUNAS_MOEDA:
                 formato = '"R$" ' + formato
