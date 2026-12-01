@@ -5,11 +5,11 @@ material), indicadores para o topo do documento e, para o Excel, abas extras com
 o detalhe. Sempre filtra por ``empresa_id`` (isolamento).
 """
 
+import re
 from dataclasses import dataclass, field
 from datetime import date
 
 import pandas as pd
-from dateutil.relativedelta import relativedelta
 from sqlalchemy import func
 from sqlalchemy.orm import Session
 
@@ -19,10 +19,8 @@ from app.models.itens import Item
 from app.services.ml.predicao import resumo_mensal
 from app.services.ml.treinamento import HORIZONTE_MESES
 
-COLUNAS_PREVISOES = [
-    "Código", "Descrição", "Unid.", "Curva ABC",
-    *[f"Mês {i}" for i in range(1, HORIZONTE_MESES + 1)], f"Total {HORIZONTE_MESES} meses",
-]
+COLUNAS_PREVISOES_FIXAS = ["Código", "Descrição", "Unid.", "Curva ABC"]
+COLUNA_TOTAL_PREVISOES = f"Total {HORIZONTE_MESES} meses"
 COLUNAS_CONSUMO = [
     "Código", "Descrição", "Unid.", "Grupo", "Curva ABC",
     "Quantidade", "Valor (R$)", "% do valor",
@@ -36,11 +34,27 @@ COLUNAS_PREVISAO_MENSAL = [
 
 # Colunas numéricas e quantas casas mostrar (usado no PDF e no Excel).
 CASAS_DECIMAIS = {
-    **{f"Mês {i}": 1 for i in range(1, HORIZONTE_MESES + 1)}, f"Total {HORIZONTE_MESES} meses": 1,
+    COLUNA_TOTAL_PREVISOES: 1,
     "Quantidade": 2, "Valor (R$)": 2, "% do valor": 2,
     "Previsão": 1, "Mínimo": 1, "Máximo": 1, "Erro médio (MAE)": 1,
 }
 COLUNAS_MOEDA = {"Valor (R$)"}
+
+# Colunas de mês da previsão ("dez/2026"): o nome muda a cada treino, então são
+# reconhecidas pelo formato e não por uma lista fixa.
+_MESES_ABREV = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
+_COLUNA_MES = re.compile(r"(?:jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)/\d{4}")
+CASAS_COLUNA_MES = 1
+
+
+def casas_decimais(coluna: str) -> int | None:
+    """Casas decimais da coluna numérica, ou None se a coluna for de texto."""
+    if coluna in CASAS_DECIMAIS:
+        return CASAS_DECIMAIS[coluna]
+    if _COLUNA_MES.fullmatch(coluna):
+        return CASAS_COLUNA_MES
+    return None
+
 
 # Nome de exibição dos algoritmos do modelo mensal.
 ROTULOS_ALGORITMO = {
@@ -85,6 +99,11 @@ def _fmt_competencia(d: date) -> str:
     return d.strftime("%m/%Y")
 
 
+def _rotulo_mes(d: date) -> str:
+    """date(2026, 12, 1) -> 'dez/2026' (cabeçalho das colunas da previsão)."""
+    return f"{_MESES_ABREV[d.month - 1]}/{d.year}"
+
+
 def _classes_abc(db: Session, empresa_id: int) -> dict[int, str]:
     return dict(
         db.query(ClassificacaoABC.item_id, ClassificacaoABC.classe)
@@ -125,13 +144,20 @@ def montar_relatorio_previsoes(db: Session, empresa_id: int) -> Relatorio:
         iid = r["item_id"]
         return (_ORDEM_ABC.get(classes.get(iid, ""), 3), -valores.get(iid, 0.0))
 
+    # Os meses previstos viram o nome das colunas ("dez/2026"). Todos os itens
+    # saem do mesmo treino, então compartilham os mesmos meses.
+    periodos = sorted({p.periodo for r in itens_resumo for p in r["previsoes"]})[:HORIZONTE_MESES]
+    colunas_meses = [_rotulo_mes(p) for p in periodos] or [
+        f"Mês {i}" for i in range(1, HORIZONTE_MESES + 1)
+    ]
+
     linhas, detalhe = [], []
     for r in sorted(itens_resumo, key=chave):
         item = itens.get(r["item_id"])
         codigo = item.codigo_item if item else str(r["item_id"])
         descricao = item.descricao_item if item else ""
-        meses = [p.quantidade_prevista for p in r["previsoes"]][:HORIZONTE_MESES]
-        meses += [None] * (HORIZONTE_MESES - len(meses))
+        por_periodo = {p.periodo: p.quantidade_prevista for p in r["previsoes"]}
+        meses = [por_periodo.get(p) for p in periodos]
         linhas.append([
             codigo, descricao,
             (item.unidade_medida if item else None) or "—",
@@ -145,7 +171,9 @@ def montar_relatorio_previsoes(db: Session, empresa_id: int) -> Relatorio:
                 codigo, descricao, modelo, _fmt_competencia(p.periodo),
                 p.quantidade_prevista, p.intervalo_inferior, p.intervalo_superior, r["mae"],
             ])
-    tabela = pd.DataFrame(linhas, columns=COLUNAS_PREVISOES)
+    tabela = pd.DataFrame(
+        linhas, columns=[*COLUNAS_PREVISOES_FIXAS, *colunas_meses, COLUNA_TOTAL_PREVISOES]
+    )
 
     contagem = tabela["Curva ABC"].value_counts().to_dict() if not tabela.empty else {}
     indicadores = [
@@ -158,12 +186,10 @@ def montar_relatorio_previsoes(db: Session, empresa_id: int) -> Relatorio:
         indicadores.append(("Modelo treinado em", _fmt_data(resumo["treinado_em"])))
 
     referencia_mes = resumo["referencia"]
-    if itens_resumo and referencia_mes is not None:
-        rotulos = " · ".join(
-            f"Mês {i} = {_fmt_competencia(referencia_mes + relativedelta(months=i))}"
-            for i in range(1, HORIZONTE_MESES + 1)
-        )
-        referencia = f"{rotulos} (último mês com dados: {_fmt_competencia(referencia_mes)})"
+    if periodos:
+        referencia = f"Previsão de {colunas_meses[0]} a {colunas_meses[-1]}"
+        if referencia_mes is not None:
+            referencia += f" (último mês com dados: {_fmt_competencia(referencia_mes)})"
     else:
         referencia = "Ainda não há previsões geradas. Treine os modelos na tela de Previsões."
 
