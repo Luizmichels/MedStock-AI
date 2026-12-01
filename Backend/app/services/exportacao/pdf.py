@@ -30,9 +30,9 @@ from reportlab.platypus import (
 )
 
 from app.services.exportacao.dados import (
-    CASAS_DECIMAIS,
     COLUNAS_MOEDA,
     Relatorio,
+    casas_decimais,
     fmt_moeda,
     fmt_numero,
 )
@@ -83,15 +83,16 @@ def _fmt_celula(coluna: str, valor) -> str:
         return "—"
     if coluna in COLUNAS_MOEDA:
         return fmt_moeda(float(valor))
-    if coluna in CASAS_DECIMAIS:
-        texto = fmt_numero(float(valor), CASAS_DECIMAIS[coluna])
+    casas = casas_decimais(coluna)
+    if casas is not None:
+        texto = fmt_numero(float(valor), casas)
         return f"{texto}%" if coluna.startswith("%") else texto
     return escape(str(valor))
 
 
 def _tabela(df: pd.DataFrame, largura_util: float) -> Table:
     colunas = list(df.columns)
-    numericas = [c in CASAS_DECIMAIS for c in colunas]
+    numericas = [casas_decimais(c) is not None for c in colunas]
     fixas = [
         _LARGURAS.get(c, _LARGURA_NUMERICA if numericas[i] else 0) for i, c in enumerate(colunas)
     ]
