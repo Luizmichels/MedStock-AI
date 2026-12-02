@@ -1,0 +1,84 @@
+@startuml TCC-fluxo_navegacao
+' Fluxo de navegação entre as telas do MedStock-AI, por perfil de acesso.
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam roundCorner 18
+skinparam ArrowColor #3D4A5C
+skinparam ArrowFontSize 12
+skinparam ArrowFontColor #3D4A5C
+skinparam rectangle {
+  FontColor #FFFFFF
+  FontStyle bold
+  BorderThickness 1.5
+}
+skinparam rectangle<<publica>> {
+  BackgroundColor #5B6B7E
+  BorderColor #3D4A5C
+}
+skinparam rectangle<<todos>> {
+  BackgroundColor #1F5FA0
+  BorderColor #0A2540
+}
+skinparam rectangle<<admin>> {
+  BackgroundColor #E07B1F
+  BorderColor #9C4F0C
+}
+skinparam rectangle<<super>> {
+  BackgroundColor #7A3E9D
+  BorderColor #4E2366
+}
+skinparam rectangle<<email>> {
+  BackgroundColor #FFFFFF
+  BorderColor #5B6B7E
+  FontColor #3D4A5C
+  BorderStyle dashed
+}
+hide stereotype
+
+title Fluxo de Navegação — MedStock-AI
+
+rectangle "Login" as login <<publica>>
+rectangle "Solicitação\nde Acesso" as solicitacao <<publica>>
+rectangle "Esqueceu a\nsenha?" as esqueci <<publica>>
+rectangle "E-mail com link" as email1 <<email>>
+rectangle "E-mail com link" as email2 <<email>>
+rectangle "Definir Senha" as definir <<publica>>
+rectangle "Redefinir Senha" as redefinir <<publica>>
+
+rectangle "Dashboard" as dashboard <<todos>>
+rectangle "Previsões" as previsoes <<todos>>
+rectangle "Exportar\nRelatório" as exportar <<todos>>
+rectangle "Configurações" as config <<todos>>
+rectangle "Importar\nDados" as importar <<admin>>
+rectangle "Gestão de\nUsuários" as usuarios <<admin>>
+rectangle "Gestão de\nHospitais" as hospitais <<super>>
+
+login -down-> dashboard : Usuário ou\nAdministrador
+login -down-> hospitais : Super Admin
+login -left-> solicitacao : novo hospital
+login -right-> esqueci
+esqueci -down-> email2 : envia
+email2 -down-> redefinir
+redefinir -up[dashed]-> login : nova senha
+
+solicitacao -down-> email1 : aprovada pelo\nSuper Admin
+email1 -down-> definir
+definir -up[dashed]-> login : conta ativada
+
+dashboard -down-> previsoes
+dashboard -down-> exportar
+dashboard -down-> importar
+dashboard -down-> usuarios
+dashboard -down-> config
+hospitais -down-> config
+
+legend right
+  <back:#5B6B7E><color:#FFFFFF> Telas públicas </color></back>
+  <back:#1F5FA0><color:#FFFFFF> Usuário e Administrador </color></back>
+  <back:#E07B1F><color:#FFFFFF> Apenas Administrador </color></back>
+  <back:#7A3E9D><color:#FFFFFF> Apenas Super Admin </color></back>
+  Configurações: todos os perfis
+endlegend
+
+@enduml

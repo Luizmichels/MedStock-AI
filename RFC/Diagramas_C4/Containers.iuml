@@ -1,38 +1,42 @@
 @startuml C4_Containers
-!include <C4/C4_Component>
+!include <C4/C4_Container>
 
 LAYOUT_WITH_LEGEND()
 
-title Diagrama de Containers — Modelo Preditivo de Consumo Hospitalar
+title Diagrama de Containers — MedStock-AI
 
-Person(usuario, "Usuário", "Consulta previsões e exporta relatórios.")
-Person(administrador, "Administrador", "Importa dados e gerencia o sistema.")
+Person(pessoa, "Usuário, Administrador ou Super Admin", "Acessa o sistema pelo navegador.")
+System_Ext(sistemaHospitalar, "Sistema Hospitalar (ERP)", "Envia os consumos pela API de integração.")
+System_Ext(cloudflare, "Cloudflare", "DNS, HTTPS e túnel até o servidor.")
+System_Ext(email, "Serviço de E-mail", "Servidor SMTP.")
+System_Ext(cloudwatch, "Amazon CloudWatch", "Logs, métricas e alarmes.")
 
-System_Ext(sistemaHospitalar, "Sistema Hospitalar (ERP/Legado)", "Fornece dados históricos de consumo via API ou arquivo CSV.")
+System_Boundary(sistema, "MedStock-AI (containers Docker em uma instância Amazon EC2)") {
 
-System_Ext(feriadosApi, "API de Feriados", "feriados.dev", "API externa que fornece feriados nacionais, estaduais e municipais do Brasil, utilizada para enriquecer os atributos calendário do modelo preditivo.")
+    Container(tunnel, "Conector do Túnel", "cloudflared", "Mantém a conexão de saída com a Cloudflare e recebe as requisições sem portas de entrada abertas.")
 
-System_Boundary(sistema, "Sistema de Análise Preditiva") {
+    Container(proxy, "Proxy Reverso", "Caddy", "Direciona cada endereço ao container correto, aplica cabeçalhos de segurança e o limite de upload.")
 
-    Container(frontend, "Aplicação Web", "React / Next.js", "Interface do usuário para visualização de dashboard, previsões, importação de dados e gestão de usuários.")
+    Container(frontend, "Aplicação Web", "Next.js / React / TypeScript", "Telas de dashboard, previsões, importação, exportação, gestão de usuários e de hospitais.")
 
-    Container(api, "API REST", "Python / FastAPI", "Processa requisições do front-end, orquestra os módulos de importação, validação, predição e exportação.")
+    Container(api, "API REST", "Python / FastAPI", "Autenticação, importação e validação, consultas, exportação e integração. Executa o Serviço de ML em segundo plano.")
 
-    Container(mlService, "Serviço de ML", "Python / LightGBM / Skforecast / Statsmodels", "Executa o pipeline de treinamento e geração de previsões com modelos de Machine Learning (LightGBM, com aceleração por GPU) e séries temporais.")
+    Container(ml, "Serviço de ML", "LightGBM / Statsmodels (no processo da API)", "Validação walk-forward, seleção do melhor algoritmo por item e previsões dos próximos 3 meses.")
 
-    Container(syncJob, "Job de Sincronização de Feriados", "Python / APScheduler", "Executa anualmente a consulta à API de Feriados e persiste os dados na tabela de feriados do banco de dados.")
-
-    ContainerDb(database, "Banco de Dados", "PostgreSQL", "Armazena dados históricos de consumo, previsões geradas, logs de importação, informações de usuários e tabela de feriados.")
+    ContainerDb(database, "Banco de Dados", "PostgreSQL 16", "Consumos, itens, modelos, previsões, usuários, hospitais e logs de execução.")
 }
 
-Rel(usuario, frontend, "Acessa via navegador", "HTTPS")
-Rel(administrador, frontend, "Acessa via navegador", "HTTPS")
-Rel(frontend, api, "Realiza chamadas de API", "HTTPS / JSON")
-Rel(api, mlService, "Solicita treinamento e previsões", "Chamada interna Python")
-Rel(api, database, "Lê e grava dados", "SQL / SQLAlchemy")
-Rel(mlService, database, "Lê dados históricos, feriados e grava previsões", "SQL / SQLAlchemy")
-Rel(syncJob, feriadosApi, "Consulta feriados nacionais/estaduais/municipais", "HTTPS / REST JSON")
-Rel(syncJob, database, "Persiste feriados na tabela de feriados", "SQL / SQLAlchemy")
-Rel(sistemaHospitalar, api, "Envia dados de consumo", "API REST / CSV Upload")
+Rel(pessoa, cloudflare, "Acessa", "HTTPS")
+Rel(sistemaHospitalar, cloudflare, "Envia consumos", "HTTPS / JSON")
+Rel(cloudflare, tunnel, "Encaminha pelo túnel")
+Rel(tunnel, proxy, "Entrega as requisições", "HTTP interno")
+Rel(proxy, frontend, "app.<domínio>", "HTTP interno")
+Rel(proxy, api, "api.<domínio>", "HTTP interno")
+Rel(frontend, api, "Chamadas de API", "HTTPS / JSON")
+Rel(api, ml, "Dispara treinamento e previsões", "Chamada interna Python")
+Rel(api, database, "Lê e grava dados", "SQLAlchemy")
+Rel(ml, database, "Lê séries e grava modelos e previsões", "SQLAlchemy")
+Rel(api, email, "Envia links de senha", "SMTP")
+Rel(api, cloudwatch, "Envia logs (JSON)", "awslogs")
 
 @enduml

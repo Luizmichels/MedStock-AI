@@ -1,0 +1,29 @@
+@startuml Usuario_hospitalar_CDU
+!include _estilo_cdu.iuml
+
+title Casos de Uso — Usuário
+
+actor "Usuário" as usuario
+
+rectangle "MedStock-AI" {
+  usecase "Fazer login" as login
+  usecase "Recuperar senha\npor e-mail" as recuperar
+  usecase "Visualizar dashboard" as dashboard
+  usecase "Filtrar por período,\nsetor e material" as filtrar
+  usecase "Consultar previsões" as previsoes
+  usecase "Comparar previsto\ncom o realizado" as comparar
+  usecase "Exportar relatório\n(PDF ou Excel)" as exportar
+  usecase "Alterar dados da conta" as conta
+}
+
+usuario --> login
+usuario --> dashboard
+usuario --> previsoes
+usuario --> exportar
+usuario --> conta
+
+recuperar .> login : <<extend>>
+filtrar .> dashboard : <<extend>>
+comparar .> previsoes : <<extend>>
+
+@enduml
