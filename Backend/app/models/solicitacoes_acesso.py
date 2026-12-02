@@ -10,6 +10,8 @@ class SolicitacaoAcesso(Base):
     nome_responsavel: Mapped[str] = mapped_column(String(255))
     email: Mapped[str] = mapped_column(String(255))
     nome_hospital: Mapped[str] = mapped_column(String(255))
+    # Anulável porque as solicitações anteriores à coluna não têm CNPJ.
+    cnpj: Mapped[str | None] = mapped_column(String(18), nullable=True)
     endereco: Mapped[str] = mapped_column(String(255))
     # 'pendente' | 'aprovado' | 'rejeitado'
     uf: Mapped[str] = mapped_column(String(2))

@@ -1,3 +1,5 @@
+import pytest
+
 from app.models.empresa import Empresa
 from app.models.solicitacoes_acesso import SolicitacaoAcesso
 from app.models.usuario import Usuario
@@ -8,6 +10,7 @@ SOLICITACAO_VALIDA = {
     "nome_responsavel": "Maria Souza",
     "email": "maria@hospitalnovo.com",
     "nome_hospital": "Hospital Novo",
+    "cnpj": "12.345.678/0001-90",
     "endereco": "Av. Central, 500",
     "uf": "SC",
     "cidade": "Joinville",
@@ -29,6 +32,44 @@ def test_enviar_solicitacao_sucesso(client):
 
     assert resposta.status_code == 201
     assert resposta.json()["status"] == "pendente"
+    assert resposta.json()["cnpj"] == "12.345.678/0001-90"
+
+
+def test_enviar_solicitacao_grava_cnpj_no_banco(client, db_session):
+    resposta = client.post("/empresas/enviar/solicitacao", json=SOLICITACAO_VALIDA)
+
+    salva = db_session.get(SolicitacaoAcesso, resposta.json()["id"])
+    assert salva.cnpj == "12.345.678/0001-90"
+
+
+def test_enviar_solicitacao_cnpj_so_digitos_e_formatado(client):
+    payload = {**SOLICITACAO_VALIDA, "cnpj": " 12345678000190 "}
+
+    resposta = client.post("/empresas/enviar/solicitacao", json=payload)
+
+    assert resposta.status_code == 201
+    assert resposta.json()["cnpj"] == "12.345.678/0001-90"
+
+
+def test_enviar_solicitacao_sem_cnpj_da_422(client):
+    payload = {k: v for k, v in SOLICITACAO_VALIDA.items() if k != "cnpj"}
+
+    resposta = client.post("/empresas/enviar/solicitacao", json=payload)
+
+    assert resposta.status_code == 422
+
+
+@pytest.mark.parametrize(
+    "cnpj",
+    ["", "123", "1234567800019", "123456780001900", "12.345.678/0001-9",
+     "12345678/0001-90", "12.345.678.0001-90", "ab.cde.fgh/ijkl-mn"],
+)
+def test_enviar_solicitacao_cnpj_mal_formatado_da_422(client, cnpj):
+    payload = {**SOLICITACAO_VALIDA, "cnpj": cnpj}
+
+    resposta = client.post("/empresas/enviar/solicitacao", json=payload)
+
+    assert resposta.status_code == 422
 
 
 def test_enviar_solicitacao_excede_rate_limit_da_429(client):
@@ -101,6 +142,7 @@ def test_aprovar_solicitacao_cria_empresa_e_usuario_admin(client, db_session, to
     empresa_criada = db_session.query(Empresa).filter(Empresa.nome == "Hospital Novo").first()
     assert empresa_criada is not None
     assert empresa_criada.endereco == "Av. Central, 500"
+    assert empresa_criada.cnpj == "12.345.678/0001-90"
 
     usuario_criado = db_session.query(Usuario).filter(Usuario.email == "maria@hospitalnovo.com").first()
     assert usuario_criado is not None
@@ -123,6 +165,48 @@ def test_aprovar_solicitacao_com_email_ja_cadastrado_da_400(client, db_session, 
     )
 
     assert resposta.status_code == 400
+
+
+@pytest.mark.parametrize("cnpj_cadastrado", ["12.345.678/0001-90", "12345678000190"])
+def test_aprovar_solicitacao_com_cnpj_ja_cadastrado_da_400(
+    client, db_session, token_super_admin, enviar_email_mock, cnpj_cadastrado
+):
+    db_session.add(Empresa(
+        nome="Hospital Antigo", cnpj=cnpj_cadastrado, email_responsavel="antigo@x.com",
+        nome_responsavel="Fulano", endereco="Rua B, 2", cidade="Joinville", uf="SC",
+    ))
+    db_session.commit()
+    solicitacao = _criar_solicitacao_pendente(db_session)
+
+    resposta = client.patch(
+        f"/empresas/solicitacoes/{solicitacao.id}",
+        json={"status": "aprovado"},
+        headers={"Authorization": f"Bearer {token_super_admin}"},
+    )
+
+    assert resposta.status_code == 400
+    assert resposta.json()["detail"] == "CNPJ já cadastrado"
+    assert db_session.query(Empresa).filter(Empresa.nome == "Hospital Novo").first() is None
+    db_session.refresh(solicitacao)
+    assert solicitacao.status == "pendente"
+    enviar_email_mock.assert_not_called()
+
+
+def test_aprovar_solicitacao_antiga_sem_cnpj_cria_empresa_sem_cnpj(
+    client, db_session, token_super_admin, enviar_email_mock
+):
+    solicitacao = _criar_solicitacao_pendente(db_session, cnpj=None)
+
+    resposta = client.patch(
+        f"/empresas/solicitacoes/{solicitacao.id}",
+        json={"status": "aprovado"},
+        headers={"Authorization": f"Bearer {token_super_admin}"},
+    )
+
+    assert resposta.status_code == 200
+    assert resposta.json()["cnpj"] is None
+    empresa_criada = db_session.query(Empresa).filter(Empresa.nome == "Hospital Novo").first()
+    assert empresa_criada.cnpj is None
 
 
 def test_aprovar_solicitacao_ja_processada_da_400(client, db_session, token_super_admin):
