@@ -1,0 +1,62 @@
+@startuml Atividades_usuario
+' Fluxo principal do perfil Usuário, do login à exportação de relatório.
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam ArrowColor #3D4A5C
+skinparam activity {
+  BackgroundColor #1F8FD8
+  BorderColor #155E8F
+  FontColor #FFFFFF
+  DiamondBackgroundColor #FFFFFF
+  DiamondBorderColor #3D4A5C
+  DiamondFontColor #0A2540
+}
+skinparam swimlane {
+  BorderColor #9AA8B8
+  TitleFontStyle bold
+}
+
+title Diagrama de Atividades — Usuário
+
+|Usuário|
+start
+repeat
+  :Informar e-mail e senha
+  na tela de Login;
+  |Sistema|
+  :Validar as credenciais e a
+  situação do hospital;
+repeat while (Acesso permitido?) is (não) not (sim)
+:Exibir o Dashboard;
+|Usuário|
+:Filtrar e analisar os indicadores
+e os gráficos de consumo;
+:Acessar a tela de Previsões;
+|Sistema|
+:Exibir a tabela de previsões
+dos próximos 3 meses;
+|Usuário|
+:Selecionar um material;
+|Sistema|
+:Exibir o gráfico com o realizado,
+a previsão e a faixa de mínimo e máximo;
+|Usuário|
+if (Comparar com o real?) then (sim)
+  |Sistema|
+  :Sobrepor o que o modelo
+  previu na validação;
+  |Usuário|
+else (não)
+endif
+if (Exportar relatório?) then (sim)
+  :Escolher o relatório, o período
+  e o formato (PDF ou Excel);
+  |Sistema|
+  :Gerar e baixar o arquivo;
+  |Usuário|
+else (não)
+endif
+stop
+
+@enduml

@@ -1,0 +1,23 @@
+' Estilo comum dos diagramas de casos de uso.
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam ArrowColor #3D4A5C
+skinparam ArrowFontSize 11
+skinparam ArrowFontColor #5B6B7E
+skinparam actorStyle default
+skinparam actor {
+  BorderColor #0A2540
+  BackgroundColor #FFFFFF
+}
+skinparam usecase {
+  BackgroundColor #1F8FD8
+  BorderColor #155E8F
+  FontColor #FFFFFF
+}
+skinparam rectangle {
+  BorderColor #3D4A5C
+  BackgroundColor #FFFFFF
+  FontStyle bold
+}
+left to right direction

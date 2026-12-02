@@ -1,0 +1,211 @@
+@startuml TCC-DER
+' Diagrama de Entidade-Relacionamento do MedStock-AI, gerado a partir dos
+' models do SQLAlchemy (Backend/app/models). Colunas de data de criação e de
+' atualização foram omitidas para manter o diagrama legível.
+hide circle
+skinparam linetype ortho
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #1F5FA0
+  HeaderBackgroundColor #DCE6F0
+  ArrowColor #5B6B7E
+}
+
+title Diagrama de Entidade-Relacionamento — MedStock-AI
+
+package "Cadastro e acesso" {
+  entity empresas {
+    * id : integer <<PK>>
+    --
+    nome : varchar(255)
+    cnpj : varchar(18) <<único>>
+    email_responsavel : varchar(255)
+    nome_responsavel : varchar(255)
+    endereco : varchar(255)
+    cidade : varchar(100)
+    uf : varchar(10)
+    ativa : boolean
+  }
+
+  entity usuarios {
+    * id : integer <<PK>>
+    --
+    * empresa_id : integer <<FK>>
+    nome : varchar(255)
+    email : varchar(255) <<único>>
+    senha_hash : varchar(255)
+    perfil : varchar(20)
+    ativo : boolean
+  }
+
+  entity solicitacoes_acesso {
+    * id : integer <<PK>>
+    --
+    nome_responsavel : varchar(255)
+    email : varchar(255)
+    nome_hospital : varchar(255)
+    endereco : varchar(255)
+    cidade : varchar(255)
+    uf : varchar(2)
+    status : varchar(20)
+  }
+
+  entity chaves_integracao {
+    * id : integer <<PK>>
+    --
+    * empresa_id : integer <<FK>>
+    * criado_por : integer <<FK>>
+    prefixo : varchar(16)
+    hash_chave : varchar(64) <<único>>
+    ativa : boolean
+    ultimo_uso_em : timestamp
+    revogada_em : timestamp
+  }
+}
+
+package "Dados de consumo" {
+  entity importacoes {
+    * id : integer <<PK>>
+    --
+    * empresa_id : integer <<FK>>
+    * usuario_id : integer <<FK>>
+    nome_arquivo : varchar(500)
+    tipo : varchar(10)
+    modo : varchar(20)
+    status : varchar(20)
+    total_registros : integer
+    registros_validos : integer
+    registros_invalidos : integer
+    erros : json
+    concluido_em : timestamp
+  }
+
+  entity itens {
+    * id : integer <<PK>>
+    --
+    * empresa_id : integer <<FK>>
+    codigo_item : varchar(100)
+    descricao_item : varchar(500)
+    unidade_medida : varchar(50)
+    grupo_material : varchar(255)
+    subgrupo_material : varchar(255)
+    classe_material : varchar(255)
+    ativo : boolean
+  }
+
+  entity consumos {
+    * id : integer <<PK>>
+    --
+    * empresa_id : integer <<FK>>
+    * importacao_id : integer <<FK>>
+    * item_id : integer <<FK>>
+    data : date
+    quantidade : float
+    valor : float
+    setor : varchar(255)
+  }
+
+  entity consumos_tratados {
+    * id : integer <<PK>>
+    --
+    * empresa_id : integer <<FK>>
+    * item_id : integer <<FK>>
+    periodo : date
+    setor : varchar(255)
+    quantidade_total : float
+    valor_total : float
+  }
+
+  entity classificacao_abc {
+    * id : integer <<PK>>
+    --
+    * empresa_id : integer <<FK>>
+    * item_id : integer <<FK>>
+    classe : varchar(1)
+    valor_acumulado_percentual : float
+  }
+}
+
+package "Modelos e previsões" {
+  entity modelos_treinados {
+    * id : integer <<PK>>
+    --
+    * empresa_id : integer <<FK>>
+    algoritmo : varchar(50)
+    parametros : json
+    mae : float
+    rmse : float
+    mape : float
+    ativo : boolean
+    treinado_em : timestamp
+  }
+
+  entity previsoes {
+    * id : integer <<PK>>
+    --
+    * empresa_id : integer <<FK>>
+    * modelo_id : integer <<FK>>
+    * item_id : integer <<FK>>
+    periodo : date
+    quantidade_prevista : float
+    intervalo_inferior : float
+    intervalo_superior : float
+  }
+
+  entity previsoes_diarias {
+    * id : integer <<PK>>
+    --
+    * empresa_id : integer <<FK>>
+    * item_id : integer <<FK>>
+    data : date
+    quantidade_prevista : float
+    metodo : varchar(30)
+  }
+}
+
+package "Apoio" {
+  entity feriados {
+    * id : integer <<PK>>
+    --
+    data : date
+    uf : varchar(10)
+    cidade : varchar(100)
+    ds_feriado : varchar(255)
+    tipo : varchar(50)
+  }
+
+  entity logs_execucao {
+    * id : integer <<PK>>
+    --
+    empresa_id : integer <<FK>>
+    modulo : varchar(50)
+    nivel : varchar(20)
+    mensagem : varchar(1000)
+    contexto : json
+  }
+}
+
+empresas ||--o{ usuarios
+empresas ||--o{ chaves_integracao
+usuarios ||--o{ chaves_integracao : criado_por
+empresas ||--o{ importacoes
+usuarios ||--o{ importacoes
+empresas ||--o{ itens
+importacoes ||--o{ consumos
+itens ||--o{ consumos
+empresas ||--o{ consumos
+itens ||--o{ consumos_tratados
+empresas ||--o{ consumos_tratados
+itens ||--o{ classificacao_abc
+empresas ||--o{ classificacao_abc
+empresas ||--o{ modelos_treinados
+modelos_treinados ||--o{ previsoes
+itens ||--o{ previsoes
+empresas ||--o{ previsoes
+itens ||--o{ previsoes_diarias
+empresas ||--o{ previsoes_diarias
+empresas |o--o{ logs_execucao
+
+@enduml

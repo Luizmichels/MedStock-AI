@@ -1,0 +1,32 @@
+@startuml Super_admin_CDU
+!include _estilo_cdu.iuml
+
+title Casos de Uso — Super Admin
+
+actor "Hospital\ninteressado" as visitante
+actor "Super Admin" as superadmin
+
+rectangle "MedStock-AI" {
+  usecase "Solicitar acesso" as solicitar
+  usecase "Fazer login" as login
+  usecase "Analisar solicitações\nde acesso" as analisar
+  usecase "Aprovar solicitação" as aprovar
+  usecase "Reprovar solicitação" as reprovar
+  usecase "Cadastrar hospital e\nprimeiro Administrador" as cadastrar
+  usecase "Enviar link de\ndefinição de senha" as link
+  usecase "Gerenciar hospitais\n(editar, ativar e desativar)" as hospitais
+  usecase "Alterar dados da conta" as conta
+}
+
+visitante --> solicitar
+superadmin --> login
+superadmin --> analisar
+superadmin --> hospitais
+superadmin --> conta
+
+aprovar .> analisar : <<extend>>
+reprovar .> analisar : <<extend>>
+aprovar ..> cadastrar : <<include>>
+cadastrar ..> link : <<include>>
+
+@enduml

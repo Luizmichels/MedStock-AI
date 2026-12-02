@@ -5,50 +5,63 @@ LAYOUT_WITH_LEGEND()
 
 title Diagrama de Componentes — API REST (FastAPI)
 
-Container_Ext(frontend, "Aplicação Web", "React / Next.js", "Interface do usuário.")
-ContainerDb_Ext(database, "Banco de Dados", "PostgreSQL", "Persistência dos dados, incluindo tabela de feriados.")
-Container_Ext(mlService, "Serviço de ML", "LightGBM / Skforecast / Statsmodels", "Treinamento e previsões.")
-System_Ext(feriadosApi, "API de Feriados", "feriados.dev", "Fornece feriados nacionais, estaduais e municipais do Brasil para a engenharia de atributos.")
+Container_Ext(frontend, "Aplicação Web", "Next.js", "Interface do usuário.")
+System_Ext(sistemaHospitalar, "Sistema Hospitalar (ERP)", "Envia consumos com a chave de integração.")
+ContainerDb_Ext(database, "Banco de Dados", "PostgreSQL", "Persistência.")
+Container_Ext(ml, "Serviço de ML", "LightGBM / Statsmodels", "Treinamento e previsões.")
+System_Ext(email, "Serviço de E-mail", "SMTP.")
 
 Container_Boundary(api, "API REST — FastAPI") {
 
-    Component(authModule, "Módulo de Autenticação", "FastAPI / JWT", "Gerencia login, sessões e controle de acesso por perfil (Administrador e Usuário). Autentica no contexto da empresa vinculada ao usuário.")
-
-    Component(userModule, "Módulo de Gestão de Usuários", "FastAPI", "Permite ao Administrador cadastrar, editar e inativar usuários da sua empresa.")
-
-    Component(companyModule, "Módulo de Gestão de Empresas", "FastAPI", "Exclusivo do Super Admin. Gerencia empresas cadastradas e aprova solicitações de acesso de novos hospitais.")
-
-    Component(importModule, "Módulo de Importação", "FastAPI / Pandas", "Recebe arquivos CSV, Excel ou dados via API e aciona o pipeline de validação.")
-
-    Component(validationModule, "Módulo de Validação e Tratamento", "Pandas / NumPy", "Verifica campos obrigatórios, trata nulos, remove duplicidades e realiza agregação temporal.")
-
-    Component(predictionModule, "Módulo de Previsão", "FastAPI", "Orquestra o treinamento dos modelos e a geração de previsões, consumindo o Serviço de ML.")
-
-    Component(dashboardModule, "Módulo de Dashboard", "FastAPI", "Fornece os dados analíticos para o painel: KPIs, classificação ABC e gráficos de consumo.")
-
-    Component(exportModule, "Módulo de Exportação", "FastAPI / ReportLab / OpenPyXL", "Gera e exporta relatórios nos formatos PDF e Excel (.xlsx).")
-
-    Component(syncModule, "Módulo de Sincronização de Feriados", "FastAPI / APScheduler", "Executa anualmente a consulta à API de Feriados e persiste os dados na tabela de feriados do banco de dados.")
+    Component(auth, "Autenticação", "FastAPI / JWT / bcrypt", "Login, definição e recuperação de senha e controle de acesso por perfil.")
+    Component(usuarios, "Gestão de Usuários", "FastAPI", "Cadastro, edição e inativação dos usuários do hospital.")
+    Component(empresas, "Gestão de Empresas", "FastAPI", "Hospitais e solicitações de acesso (Super Admin).")
+    Component(importacao, "Importação", "FastAPI / Pandas", "Upload de CSV ou Excel, modos incremental e completo e histórico.")
+    Component(integracao, "Integração por API", "FastAPI", "Chave de integração e recebimento dos consumos enviados pelo ERP.")
+    Component(validacao, "Validação e Tratamento", "Pandas / NumPy", "Colunas, nulos, duplicidades, datas e valores, agregação mensal e curva ABC.")
+    Component(consultas, "Consultas", "FastAPI", "Consumos e itens.")
+    Component(dashboard, "Dashboard", "FastAPI", "Indicadores, consumo mensal e por setor, curva ABC e filtros.")
+    Component(previsao, "Previsão", "FastAPI", "Treinamento, versões de modelo e previsões mensais.")
+    Component(exportacao, "Exportação", "ReportLab / openpyxl", "Relatórios de previsões e de consumo em PDF e Excel.")
+    Component(transversal, "Serviços Transversais", "Python", "Segurança (JWT, hash, limite de requisições), logs estruturados e envio de e-mail.")
 }
 
-Rel(frontend, authModule, "Autentica usuário", "HTTPS / JSON")
-Rel(frontend, userModule, "Gerencia usuários", "HTTPS / JSON")
-Rel(frontend, companyModule, "Gerencia empresas (Super Admin)", "HTTPS / JSON")
-Rel(frontend, importModule, "Envia arquivos ou configura API", "HTTPS / JSON")
-Rel(frontend, predictionModule, "Solicita previsões", "HTTPS / JSON")
-Rel(frontend, dashboardModule, "Consulta indicadores", "HTTPS / JSON")
-Rel(frontend, exportModule, "Solicita exportação", "HTTPS / JSON")
+Rel(frontend, auth, "Autentica", "HTTPS / JSON")
+Rel(frontend, usuarios, "Gerencia usuários", "HTTPS / JSON")
+Rel(frontend, empresas, "Gerencia hospitais", "HTTPS / JSON")
+Rel(frontend, importacao, "Envia arquivos", "HTTPS / multipart")
+Rel(frontend, dashboard, "Consulta indicadores", "HTTPS / JSON")
+Rel(frontend, previsao, "Treina e consulta previsões", "HTTPS / JSON")
+Rel(frontend, exportacao, "Baixa relatórios", "HTTPS")
+Rel(frontend, consultas, "Consulta dados", "HTTPS / JSON")
+Rel(sistemaHospitalar, integracao, "Envia consumos", "HTTPS / JSON")
 
-Rel(importModule, validationModule, "Aciona validação dos dados recebidos", "Chamada interna")
-Rel(validationModule, database, "Grava dados tratados", "SQL")
-Rel(predictionModule, mlService, "Solicita treinamento e previsões", "Chamada interna Python")
-Rel(syncModule, feriadosApi, "Consulta feriados nacionais/estaduais/municipais", "HTTPS / REST JSON")
-Rel(syncModule, database, "Persiste feriados na tabela de feriados", "SQL")
-Rel(predictionModule, database, "Grava e consulta previsões", "SQL")
-Rel(dashboardModule, database, "Consulta dados analíticos", "SQL")
-Rel(authModule, database, "Consulta e grava dados de usuários", "SQL")
-Rel(userModule, database, "Consulta e grava usuários da empresa", "SQL")
-Rel(companyModule, database, "Consulta e grava empresas e solicitações", "SQL")
-Rel(exportModule, database, "Consulta dados para geração de relatório", "SQL")
+Rel(importacao, validacao, "Aciona o pipeline")
+Rel(integracao, validacao, "Aciona o pipeline")
+Rel(previsao, ml, "Solicita treinamento e previsões", "Chamada interna")
+Rel(transversal, email, "Envia e-mails", "SMTP")
+
+Rel(validacao, database, "Grava consumos tratados", "SQL")
+Rel(previsao, database, "Grava modelos e previsões", "SQL")
+Rel(dashboard, database, "Consulta", "SQL")
+Rel(exportacao, database, "Consulta", "SQL")
+Rel(auth, database, "Consulta usuários", "SQL")
+
+' Organiza os módulos em três linhas para o diagrama caber na página.
+Lay_D(auth, importacao)
+Lay_D(usuarios, integracao)
+Lay_D(empresas, dashboard)
+Lay_D(consultas, previsao)
+Lay_D(importacao, validacao)
+Lay_D(integracao, exportacao)
+Lay_D(previsao, transversal)
+Lay_R(auth, usuarios)
+Lay_R(usuarios, empresas)
+Lay_R(empresas, consultas)
+Lay_R(importacao, integracao)
+Lay_R(integracao, dashboard)
+Lay_R(dashboard, previsao)
+Lay_R(validacao, exportacao)
+Lay_R(exportacao, transversal)
 
 @enduml

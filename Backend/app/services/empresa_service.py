@@ -10,7 +10,7 @@ from app.models.empresa import Empresa
 from app.models.usuario import Usuario
 from app.models.solicitacoes_acesso import SolicitacaoAcesso
 from app.schemas.empresa_schemas import EmpresaCreate, EmpresaUpdate
-from app.schemas.solicitacao_acesso_schemas import SolicitacaoCreate
+from app.schemas.solicitacao_acesso_schemas import SolicitacaoCreate, formatar_cnpj
 from app.services.email_service import enviar_email, montar_email_definicao_senha
 
 
@@ -81,6 +81,8 @@ def atualizar_status_solicitacao(
     if novo_status == "aprovado":
         if db.query(Usuario).filter(Usuario.email == sol.email).first():
             raise HTTPException(status_code=400, detail="E-mail já cadastrado")
+        if sol.cnpj and _cnpj_ja_cadastrado(db, sol.cnpj):
+            raise HTTPException(status_code=400, detail="CNPJ já cadastrado")
         _criar_empresa_e_admin_a_partir_da_solicitacao(db, sol)
 
     sol.status = novo_status
@@ -91,11 +93,22 @@ def atualizar_status_solicitacao(
     return sol
 
 
+def _cnpj_ja_cadastrado(db: Session, cnpj: str) -> bool:
+    """Empresas cadastradas pelo super admin podem ter o CNPJ só com dígitos,
+    então compara as duas formas."""
+    digitos = "".join(c for c in cnpj if c.isdigit())
+    formas = {cnpj, digitos}
+    if len(digitos) == 14:
+        formas.add(formatar_cnpj(digitos))
+    return db.query(Empresa.id).filter(Empresa.cnpj.in_(formas)).first() is not None
+
+
 def _criar_empresa_e_admin_a_partir_da_solicitacao(
     db: Session, sol: SolicitacaoAcesso
 ) -> None:
     empresa = Empresa(
         nome=sol.nome_hospital,
+        cnpj=sol.cnpj,
         endereco=sol.endereco,
         uf=sol.uf,
         cidade=sol.cidade,
