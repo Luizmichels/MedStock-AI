@@ -321,9 +321,8 @@ export interface SolicitacaoCreate {
   nome_responsavel: string;
   email: string;
   nome_hospital: string;
-  // ATENÇÃO: o back ainda NÃO tem cnpj em SolicitacaoCreate, então hoje este
-  // campo é enviado mas descartado. Precisa ser incluído no back para ser salvo.
-  cnpj?: string;
+  // 00.000.000/0000-00 ou 14 dígitos (o back guarda sempre formatado).
+  cnpj: string;
   endereco: string;
   uf: string;
   cidade: string;
@@ -334,6 +333,7 @@ export interface SolicitacaoResponse {
   nome_responsavel: string;
   email: string;
   nome_hospital: string;
+  cnpj: string | null; // nulo nas solicitações anteriores ao campo
   endereco: string;
   uf: string;
   cidade: string;

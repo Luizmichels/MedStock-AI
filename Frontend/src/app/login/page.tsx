@@ -128,7 +128,7 @@ export default function LoginPage() {
       setCnpj("");
     } catch (e) {
       if (e instanceof ApiError && e.status === 429) setReqErro("Muitas tentativas. Tente novamente em instantes.");
-      else if (e instanceof ApiError && e.status === 422) setReqErro("Verifique os dados (e-mail inválido ou campos imcompletos).");
+      else if (e instanceof ApiError && e.status === 422) setReqErro("Verifique os dados (e-mail ou CNPJ inválido, ou campos incompletos).");
       else setReqErro("Não foi possível enviar a solicitação. Tente novamente.");
     } finally {
       setEnviandoReq(false);

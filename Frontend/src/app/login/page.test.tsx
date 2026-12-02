@@ -152,6 +152,17 @@ describe("Solicitação de acesso", () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
+  it("sem CNPJ não envia nada", async () => {
+    const fetchMock = mockFetch(resposta(201, {}));
+    await abrirSolicitacao();
+
+    preencherTudo();
+    fireEvent.change(screen.getByPlaceholderText("00.000.000/0000-00"), { target: { value: "  " } });
+    await userEvent.click(screen.getByRole("button", { name: "ENVIAR SOLICITAÇÃO" }));
+
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
   it("envia os dados (UF em maiúsculas) e mostra a confirmação", async () => {
     const fetchMock = mockFetch(resposta(201, { id: 1, status: "pendente" }));
     await abrirSolicitacao();
@@ -162,7 +173,12 @@ describe("Solicitação de acesso", () => {
     expect(await screen.findByText("Solicitação enviada")).toBeInTheDocument();
     const [url, init] = fetchMock.mock.calls[0];
     expect(url).toMatch(/\/empresas\/enviar\/solicitacao$/);
-    expect(JSON.parse(init!.body as string)).toMatchObject({ uf: "SC", cidade: "Joinville", nome_hospital: "Hospital Central" });
+    expect(JSON.parse(init!.body as string)).toMatchObject({
+      uf: "SC",
+      cidade: "Joinville",
+      nome_hospital: "Hospital Central",
+      cnpj: "12.345.678/0001-90",
+    });
 
     await userEvent.click(screen.getByRole("button", { name: "VOLTAR AO LOGIN" }));
     expect(screen.getByRole("button", { name: "ENTRAR" })).toBeInTheDocument();
