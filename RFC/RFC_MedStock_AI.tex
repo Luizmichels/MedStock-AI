@@ -166,7 +166,7 @@
 
 No setor hospitalar, o gerenciamento de estoques e suprimentos representa um grande desafio devido à complexidade operacional envolvida e à grande diversidade de materiais e medicamentos utilizados diariamente. Em muitas instituições de saúde, os custos relacionados à cadeia de suprimentos podem representar entre 20\% e 46\% dos gastos operacionais do hospital, tornando a gestão eficiente desses recursos um fator crítico para a sustentabilidade financeira da instituição \cite{aptel2001, barbieri2006}.\\
 
-\noindent{Além disso, a dificuldade em prever o consumo de determinados insumos pode resultar em dois problemas recorrentes: excesso de estoque, que pode levar ao desperdício de materiais por vencimento de validade, e falta de insumos essenciais, comprometendo a continuidade do atendimento aos pacientes.}\\
+\noindent{Além disso, a dificuldade em prever o consumo de determinados insumos pode resultar em dois problemas recorrentes. O primeiro é o excesso de estoque, que pode levar ao desperdício de materiais por vencimento de validade. O segundo é a falta de insumos essenciais, que compromete a continuidade do atendimento aos pacientes.}\\
 
 \noindent{Atualmente, hospitais geram diariamente um grande volume de dados relacionados ao consumo de materiais e medicamentos. Entretanto, grande parte dessas informações não é analisada de forma sistemática ou utilizada para apoiar decisões estratégicas de gestão.}\\
 
@@ -275,7 +275,7 @@ Este projeto partiu de uma ideia de implementar a previsão de consumo de insumo
     \label{fig:o9solutions}
 \end{figure}
 
-\begin{longtable}{p{0.18\textwidth} p{0.38\textwidth} p{0.34\textwidth}}
+\begin{longtable}{>{\RaggedRight\arraybackslash}p{0.18\textwidth} >{\RaggedRight\arraybackslash}p{0.38\textwidth} >{\RaggedRight\arraybackslash}p{0.34\textwidth}}
     \toprule
     \textbf{Solução}                                                                                                                                                                                     & \textbf{Pontos Fortes} & \textbf{Limitações} \\
     \midrule
@@ -285,24 +285,24 @@ Este projeto partiu de uma ideia de implementar a previsão de consumo de insumo
     \midrule
     \endhead
     GTPlan                                                                                                                                                                                               &
-    Plataforma completa de gestão de suprimentos hospitalares; planejamento colaborativo de demanda; suporte a VMI e gestão de OPME; integração com BI e marketplace de fornecedores.                    &
-    Solução enterprise de alto custo; não utiliza modelos de Machine Learning para previsão de demanda; requer infraestrutura e equipe dedicada.                                                                                                        \\
+    Plataforma completa de gestão de suprimentos hospitalares, com planejamento colaborativo de demanda, suporte a VMI, gestão de OPME, integração com BI e marketplace de fornecedores. &
+    Solução enterprise de alto custo, que não utiliza modelos de Machine Learning para previsão de demanda e requer infraestrutura e equipe dedicada. \\
     \midrule
     Bionexo                                                                                                                                                                                              &
-    Gestão integrada de compras e cotações hospitalares; integração fiscal (BioNFe); módulo de analytics (Bioanalytics); cobertura de OPMEs e planejamento (Plannexo).                                   &
-    Foco principal no processo de compras, não em previsão de demanda; não utiliza Machine Learning; curva de adoção elevada.                                                                                                                           \\
+    Gestão integrada de compras e cotações hospitalares, com integração fiscal (BioNFe), módulo de analytics (Bioanalytics), cobertura de OPMEs e módulo de planejamento (Plannexo). &
+    Foco principal no processo de compras, e não na previsão de demanda. Não utiliza Machine Learning e tem curva de adoção elevada. \\
     \midrule
     Slimstock                                                                                                                                                                                            &
-    Previsão de demanda com IA e dados históricos; demand sensing de curto prazo; planejamento colaborativo; otimização de estoques.                                                                     &
-    Voltada ao varejo e cadeia de mantimentos geral, sem especialização hospitalar; não cobre classificação ABC de insumos de saúde.                                                                                                                    \\
+    Previsão de demanda com IA e dados históricos, com \textit{demand sensing} de curto prazo, planejamento colaborativo e otimização de estoques. &
+    Voltada ao varejo e à cadeia de suprimentos em geral, sem especialização hospitalar, e não cobre a classificação ABC de insumos de saúde. \\
     \midrule
     o9 Solutions                                                                                                                                                                                         &
-    Deep learning automatizado para previsão de demanda; plataforma Digital; planejamento colaborativo em tempo real; análise FVA.                                                                       &
-    Plataforma enterprise de alta complexidade e custo elevado; voltada a grandes corporações; não é específica para o setor hospitalar.                                                                                                                \\
+    \textit{Deep learning} automatizado para previsão de demanda, com a plataforma Digital Brain, planejamento colaborativo em tempo real e análise FVA. &
+    Plataforma enterprise de alta complexidade e custo elevado, voltada a grandes corporações e não específica para o setor hospitalar. \\
     \midrule
-    Projeto Proposto                                                                                                                                                                                     &
-    Foco exclusivo em previsão de consumo hospitalar com Machine Learning; classificação ABC dos itens; interface acessível para não técnicos; solução leve e de fácil adoção; exportação de relatórios. &
-    Protótipo acadêmico sem módulos de compras ou gestão de fornecedores; dependente da qualidade dos dados históricos fornecidos.                                                                                                                      \\
+    Projeto\newline Proposto &
+    Foco exclusivo em previsão de consumo hospitalar com Machine Learning, com classificação ABC dos itens, interface acessível para não técnicos, solução leve e de fácil adoção e exportação de relatórios. &
+    Projeto acadêmico sem módulos de compras ou de gestão de fornecedores, e dependente da qualidade dos dados históricos fornecidos. \\
     \bottomrule
 \end{longtable}
 
@@ -327,17 +327,18 @@ O objetivo deste projeto é coletar e analisar dados históricos de consumo hosp
 \subsubsection{Objetivos Específicos}
 
 \begin{itemize}
-    \item Automatizar o processo de análise de consumo de insumos hospitalares a partir de dados históricos;
-    \item Permitir a análise exploratória dos dados de consumo, identificando padrões e tendências;
-    \item Desenvolver modelos preditivos para estimar o consumo futuro de materiais e medicamentos;
-    \item Disponibilizar um painel interativo para visualização de indicadores e previsões;
+    \item Automatizar o processo de análise de consumo de insumos hospitalares a partir de dados históricos.
+    \item Permitir a análise exploratória dos dados de consumo, identificando padrões e tendências.
+    \item Desenvolver modelos preditivos para estimar o consumo futuro de materiais e medicamentos.
+    \item Disponibilizar um painel interativo para visualização de indicadores e previsões.
     \item Apoiar a tomada de decisão dos gestores por meio de informações analíticas e previsões de demanda.
 \end{itemize}
 
 \subsection{Métricas de Sucesso (KPIs)}
 
 O sucesso do projeto será avaliado por meio de indicadores divididos em
-duas categorias: desempenho dos modelos preditivos e desempenho do sistema.
+duas categorias, o desempenho dos modelos preditivos e o desempenho do
+sistema.
 
 \vspace{0.3cm}
 \noindent\textbf{Desempenho dos Modelos Preditivos}
@@ -388,36 +389,36 @@ duas categorias: desempenho dos modelos preditivos e desempenho do sistema.
 
 \noindent{Persona 1º - José:}
 \begin{itemize}
-    \item contexto: José é um diretor hospitalar responsável pela gestão de recursos e tomada de decisões estratégicas.
-    \item objetivos: José deseja obter a visualização da previsão de consumo do seu hospital.
-    \item principais dificuldades:
+    \item \textbf{Contexto:} José é um diretor hospitalar responsável pela gestão de recursos e tomada de decisões estratégicas.
+    \item \textbf{Objetivos:} José deseja obter a visualização da previsão de consumo do seu hospital.
+    \item \textbf{Principais dificuldades:}
           \begin{itemize}
-              \item Falta de previsibilidade no consumo de insumos hospitalares;
-              \item Dificuldade na tomada de decisão baseada em dados históricos;
+              \item Falta de previsibilidade no consumo de insumos hospitalares.
+              \item Dificuldade na tomada de decisão baseada em dados históricos.
               \item Risco de falta ou excesso de materiais no hospital.
           \end{itemize}
 \end{itemize}
 
 \noindent{Persona 2º - Mônica:}
 \begin{itemize}
-    \item contexto: Mônica é supervisora do setor de estoque da farmácia hospitalar.
-    \item objetivos: Mônica deseja visualizar qual será a previsão de consumo para o estoque da farmácia, conseguindo se organizar para alta demanda de um medicamento específico.
-    \item principais dificuldades:
+    \item \textbf{Contexto:} Mônica é supervisora do setor de estoque da farmácia hospitalar.
+    \item \textbf{Objetivos:} Mônica deseja visualizar qual será a previsão de consumo para o estoque da farmácia, conseguindo se organizar para alta demanda de um medicamento específico.
+    \item \textbf{Principais dificuldades:}
           \begin{itemize}
-              \item Dificuldade em prever aumento repentino na demanda;
-              \item Controle manual do estoque;
+              \item Dificuldade em prever aumento repentino na demanda.
+              \item Controle manual do estoque.
               \item Risco de vencimento de medicamentos devido à falta de planejamento.
           \end{itemize}
 \end{itemize}
 
 \noindent{Persona 3º - João:}
 \begin{itemize}
-    \item contexto: João é supervisor do setor de compras do hospital.
-    \item objetivos: João deseja verificar qual será a previsão de consumo para se organizar nas solicitações de compras de determinados itens.
-    \item principais dificuldades:
+    \item \textbf{Contexto:} João é supervisor do setor de compras do hospital.
+    \item \textbf{Objetivos:} João deseja verificar qual será a previsão de consumo para se organizar nas solicitações de compras de determinados itens.
+    \item \textbf{Principais dificuldades:}
           \begin{itemize}
-              \item Falta de dados confiáveis para planejamento de compras;
-              \item Compras emergenciais com custo elevado;
+              \item Falta de dados confiáveis para planejamento de compras.
+              \item Compras emergenciais com custo elevado.
               \item Dificuldade em alinhar demanda com fornecedores.
           \end{itemize}
 \end{itemize}
@@ -430,18 +431,18 @@ duas categorias: desempenho dos modelos preditivos e desempenho do sistema.
     \item \textbf{Objetivos:}
           \begin{itemize}
               \item Cadastrar e gerenciar as empresas (hospitais) que utilizam
-                    a plataforma;
+                    a plataforma.
               \item Aprovar ou rejeitar solicitações de acesso enviadas pelo
-                    formulário de interesse;
+                    formulário de interesse.
               \item Garantir o correto isolamento dos dados entre as empresas
                     cadastradas.
           \end{itemize}
     \item \textbf{Principais dificuldades:}
           \begin{itemize}
               \item Necessidade de validar se a solicitação de acesso é legítima
-                    antes de aprovar;
+                    antes de aprovar.
               \item Garantir que cada empresa tenha acesso apenas aos seus
-                    próprios dados;
+                    próprios dados.
               \item Manter o controle sobre quais empresas estão ativas ou
                     inativas na plataforma.
           \end{itemize}
@@ -1083,20 +1084,20 @@ na estrutura do banco.
 
 \subsubsection{Critérios de Seleção}
 
-A escolha dos modelos considerou as características do problema:
-séries temporais de consumo hospitalar com possível presença de
+A escolha dos modelos considerou as características do problema, que
+envolve séries temporais de consumo hospitalar com possível presença de
 sazonalidade, tendência, meses sem consumo e outliers decorrentes de
-eventos pontuais (surtos, campanhas de vacinação, etc.). Os critérios
-utilizados foram:
+eventos pontuais, como surtos e campanhas de vacinação. Os critérios
+utilizados estão descritos a seguir.
 
 \begin{itemize}
     \item \textbf{Adequação ao tipo de dado:} capacidade de lidar com
           séries curtas, com meses sem consumo e com diferentes volumes de
-          histórico por item;
+          histórico por item.
     \item \textbf{Interpretabilidade:} modelos cujos resultados possam ser
-          compreendidos por gestores sem formação técnica em ciência de dados;
+          compreendidos por gestores sem formação técnica em ciência de dados.
     \item \textbf{Compatibilidade com a stack definida:} modelos disponíveis
-          nas bibliotecas LightGBM e Statsmodels;
+          nas bibliotecas LightGBM e Statsmodels.
     \item \textbf{Diversidade de abordagem:} combinar modelos estatísticos
           clássicos de séries temporais com modelos de Machine Learning, permitindo
           comparação entre paradigmas.
