@@ -1,0 +1,61 @@
+@startuml Atividades_administrador
+' Fluxo principal do perfil Administrador, do login à geração das previsões.
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam ArrowColor #3D4A5C
+skinparam activity {
+  BackgroundColor #1F8FD8
+  BorderColor #155E8F
+  FontColor #FFFFFF
+  DiamondBackgroundColor #FFFFFF
+  DiamondBorderColor #3D4A5C
+  DiamondFontColor #0A2540
+}
+skinparam swimlane {
+  BorderColor #9AA8B8
+  TitleFontStyle bold
+}
+
+title Diagrama de Atividades — Administrador
+
+|Administrador|
+start
+repeat
+  :Informar e-mail e senha
+  na tela de Login;
+  |Sistema|
+  :Validar as credenciais e a
+  situação do hospital;
+repeat while (Acesso permitido?) is (não) not (sim)
+:Exibir o Dashboard, com a orientação
+para a primeira importação;
+|Administrador|
+:Acessar a tela de Importar Dados;
+repeat
+  |Administrador|
+  :Selecionar o arquivo CSV ou Excel
+  e o modo (incremental ou completo);
+  |Sistema|
+  :Verificar o formato, o tamanho
+  e as colunas obrigatórias;
+repeat while (Arquivo aceito?) is (não) not (sim)
+:Processar o arquivo em segundo plano;
+:Descartar as linhas inválidas,
+agregar o consumo por mês
+e recalcular a curva ABC;
+:Registrar no histórico as linhas
+válidas e as descartadas;
+|Administrador|
+:Analisar o Dashboard atualizado;
+:Acessar a tela de Previsões
+e acionar o treinamento;
+|Sistema|
+:Avaliar os algoritmos por validação
+walk-forward e escolher o melhor por item;
+:Gerar as previsões dos próximos 3 meses;
+|Administrador|
+:Analisar as previsões;
+stop
+
+@enduml

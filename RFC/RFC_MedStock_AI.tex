@@ -156,7 +156,7 @@
     \item \textbf{Linha de Projeto (Direction):} Web / IA / Dados.
     \item \textbf{Autor:} André Luiz Michels da Silva.
     \item \textbf{Data da Proposta:} 05/03/2026.
-    \item \textbf{Versão:} 1.0.
+    \item \textbf{Versão:} 2.0
 \end{itemize}
 
 % -------------------------------------------------
@@ -166,7 +166,7 @@
 
 No setor hospitalar, o gerenciamento de estoques e suprimentos representa um grande desafio devido à complexidade operacional envolvida e à grande diversidade de materiais e medicamentos utilizados diariamente. Em muitas instituições de saúde, os custos relacionados à cadeia de suprimentos podem representar entre 20\% e 46\% dos gastos operacionais do hospital, tornando a gestão eficiente desses recursos um fator crítico para a sustentabilidade financeira da instituição \cite{aptel2001, barbieri2006}.\\
 
-\noindent{Além disso, a dificuldade em prever o consumo de determinados insumos pode resultar em dois problemas recorrentes: excesso de estoque, que pode levar ao desperdício de materiais por vencimento de validade, e falta de insumos essenciais, comprometendo a continuidade do atendimento aos pacientes.}\\
+\noindent{Além disso, a dificuldade em prever o consumo de determinados insumos pode resultar em dois problemas recorrentes. O primeiro é o excesso de estoque, que pode levar ao desperdício de materiais por vencimento de validade. O segundo é a falta de insumos essenciais, que compromete a continuidade do atendimento aos pacientes.}\\
 
 \noindent{Atualmente, hospitais geram diariamente um grande volume de dados relacionados ao consumo de materiais e medicamentos. Entretanto, grande parte dessas informações não é analisada de forma sistemática ou utilizada para apoiar decisões estratégicas de gestão.}\\
 
@@ -256,7 +256,7 @@ Este projeto partiu de uma ideia de implementar a previsão de consumo de insumo
 \subsubsection{o9 Solutions}
 
 \begin{itemize}
-    \item \textbf{Link:} https://o9solutions.com/solutions/demand-planning/ai-ml-forescasting
+    \item \textbf{Link:} https://o9solutions.com/solutions/demand-planning/ai-ml-forecasting
     \item \textbf{Público-alvo:} Grandes corporações com operações complexas de supply chain e planejamento de demanda
     \item \textbf{Funcionalidades principais:}
           \begin{itemize}
@@ -275,7 +275,7 @@ Este projeto partiu de uma ideia de implementar a previsão de consumo de insumo
     \label{fig:o9solutions}
 \end{figure}
 
-\begin{longtable}{p{0.18\textwidth} p{0.38\textwidth} p{0.34\textwidth}}
+\begin{longtable}{>{\RaggedRight\arraybackslash}p{0.18\textwidth} >{\RaggedRight\arraybackslash}p{0.38\textwidth} >{\RaggedRight\arraybackslash}p{0.34\textwidth}}
     \toprule
     \textbf{Solução}                                                                                                                                                                                     & \textbf{Pontos Fortes} & \textbf{Limitações} \\
     \midrule
@@ -285,24 +285,24 @@ Este projeto partiu de uma ideia de implementar a previsão de consumo de insumo
     \midrule
     \endhead
     GTPlan                                                                                                                                                                                               &
-    Plataforma completa de gestão de suprimentos hospitalares; planejamento colaborativo de demanda; suporte a VMI e gestão de OPME; integração com BI e marketplace de fornecedores.                    &
-    Solução enterprise de alto custo; não utiliza modelos de Machine Learning para previsão de demanda; requer infraestrutura e equipe dedicada.                                                                                                        \\
+    Plataforma completa de gestão de suprimentos hospitalares, com planejamento colaborativo de demanda, suporte a VMI, gestão de OPME, integração com BI e marketplace de fornecedores. &
+    Solução enterprise de alto custo, que não utiliza modelos de Machine Learning para previsão de demanda e requer infraestrutura e equipe dedicada. \\
     \midrule
     Bionexo                                                                                                                                                                                              &
-    Gestão integrada de compras e cotações hospitalares; integração fiscal (BioNFe); módulo de analytics (Bioanalytics); cobertura de OPMEs e planejamento (Plannexo).                                   &
-    Foco principal no processo de compras, não em previsão de demanda; não utiliza Machine Learning; curva de adoção elevada.                                                                                                                           \\
+    Gestão integrada de compras e cotações hospitalares, com integração fiscal (BioNFe), módulo de analytics (Bioanalytics), cobertura de OPMEs e módulo de planejamento (Plannexo). &
+    Foco principal no processo de compras, e não na previsão de demanda. Não utiliza Machine Learning e tem curva de adoção elevada. \\
     \midrule
     Slimstock                                                                                                                                                                                            &
-    Previsão de demanda com IA e dados históricos; demand sensing de curto prazo; planejamento colaborativo; otimização de estoques.                                                                     &
-    Voltada ao varejo e cadeia de mantimentos geral, sem especialização hospitalar; não cobre classificação ABC de insumos de saúde.                                                                                                                    \\
+    Previsão de demanda com IA e dados históricos, com \textit{demand sensing} de curto prazo, planejamento colaborativo e otimização de estoques. &
+    Voltada ao varejo e à cadeia de suprimentos em geral, sem especialização hospitalar, e não cobre a classificação ABC de insumos de saúde. \\
     \midrule
     o9 Solutions                                                                                                                                                                                         &
-    Deep learning automatizado para previsão de demanda; plataforma Digital; planejamento colaborativo em tempo real; análise FVA.                                                                       &
-    Plataforma enterprise de alta complexidade e custo elevado; voltada a grandes corporações; não é específica para o setor hospitalar.                                                                                                                \\
+    \textit{Deep learning} automatizado para previsão de demanda, com a plataforma Digital Brain, planejamento colaborativo em tempo real e análise FVA. &
+    Plataforma enterprise de alta complexidade e custo elevado, voltada a grandes corporações e não específica para o setor hospitalar. \\
     \midrule
-    Projeto Proposto                                                                                                                                                                                     &
-    Foco exclusivo em previsão de consumo hospitalar com Machine Learning; classificação ABC dos itens; interface acessível para não técnicos; solução leve e de fácil adoção; exportação de relatórios. &
-    Protótipo acadêmico sem módulos de compras ou gestão de fornecedores; dependente da qualidade dos dados históricos fornecidos.                                                                                                                      \\
+    Projeto\newline Proposto &
+    Foco exclusivo em previsão de consumo hospitalar com Machine Learning, com classificação ABC dos itens, interface acessível para não técnicos, solução leve e de fácil adoção e exportação de relatórios. &
+    Projeto acadêmico sem módulos de compras ou de gestão de fornecedores, e dependente da qualidade dos dados históricos fornecidos. \\
     \bottomrule
 \end{longtable}
 
@@ -327,17 +327,18 @@ O objetivo deste projeto é coletar e analisar dados históricos de consumo hosp
 \subsubsection{Objetivos Específicos}
 
 \begin{itemize}
-    \item Automatizar o processo de análise de consumo de insumos hospitalares a partir de dados históricos;
-    \item Permitir a análise exploratória dos dados de consumo, identificando padrões e tendências;
-    \item Desenvolver modelos preditivos para estimar o consumo futuro de materiais e medicamentos;
-    \item Disponibilizar um painel interativo para visualização de indicadores e previsões;
+    \item Automatizar o processo de análise de consumo de insumos hospitalares a partir de dados históricos.
+    \item Permitir a análise exploratória dos dados de consumo, identificando padrões e tendências.
+    \item Desenvolver modelos preditivos para estimar o consumo futuro de materiais e medicamentos.
+    \item Disponibilizar um painel interativo para visualização de indicadores e previsões.
     \item Apoiar a tomada de decisão dos gestores por meio de informações analíticas e previsões de demanda.
 \end{itemize}
 
 \subsection{Métricas de Sucesso (KPIs)}
 
 O sucesso do projeto será avaliado por meio de indicadores divididos em
-duas categorias: desempenho dos modelos preditivos e desempenho do sistema.
+duas categorias, o desempenho dos modelos preditivos e o desempenho do
+sistema.
 
 \vspace{0.3cm}
 \noindent\textbf{Desempenho dos Modelos Preditivos}
@@ -388,36 +389,36 @@ duas categorias: desempenho dos modelos preditivos e desempenho do sistema.
 
 \noindent{Persona 1º - José:}
 \begin{itemize}
-    \item contexto: José é um diretor hospitalar responsável pela gestão de recursos e tomada de decisões estratégicas.
-    \item objetivos: José deseja obter a visualização da previsão de consumo do seu hospital.
-    \item principais dificuldades:
+    \item \textbf{Contexto:} José é um diretor hospitalar responsável pela gestão de recursos e tomada de decisões estratégicas.
+    \item \textbf{Objetivos:} José deseja obter a visualização da previsão de consumo do seu hospital.
+    \item \textbf{Principais dificuldades:}
           \begin{itemize}
-              \item Falta de previsibilidade no consumo de insumos hospitalares;
-              \item Dificuldade na tomada de decisão baseada em dados históricos;
+              \item Falta de previsibilidade no consumo de insumos hospitalares.
+              \item Dificuldade na tomada de decisão baseada em dados históricos.
               \item Risco de falta ou excesso de materiais no hospital.
           \end{itemize}
 \end{itemize}
 
 \noindent{Persona 2º - Mônica:}
 \begin{itemize}
-    \item contexto: Mônica é supervisora do setor de estoque da farmácia hospitalar.
-    \item objetivos: Mônica deseja visualizar qual será a previsão de consumo para o estoque da farmácia, conseguindo se organizar para alta demanda de um medicamento específico.
-    \item principais dificuldades:
+    \item \textbf{Contexto:} Mônica é supervisora do setor de estoque da farmácia hospitalar.
+    \item \textbf{Objetivos:} Mônica deseja visualizar qual será a previsão de consumo para o estoque da farmácia, conseguindo se organizar para alta demanda de um medicamento específico.
+    \item \textbf{Principais dificuldades:}
           \begin{itemize}
-              \item Dificuldade em prever aumento repentino na demanda;
-              \item Controle manual do estoque;
+              \item Dificuldade em prever aumento repentino na demanda.
+              \item Controle manual do estoque.
               \item Risco de vencimento de medicamentos devido à falta de planejamento.
           \end{itemize}
 \end{itemize}
 
 \noindent{Persona 3º - João:}
 \begin{itemize}
-    \item contexto: João é supervisor do setor de compras do hospital.
-    \item objetivos: João deseja verificar qual será a previsão de consumo para se organizar nas solicitações de compras de determinados itens.
-    \item principais dificuldades:
+    \item \textbf{Contexto:} João é supervisor do setor de compras do hospital.
+    \item \textbf{Objetivos:} João deseja verificar qual será a previsão de consumo para se organizar nas solicitações de compras de determinados itens.
+    \item \textbf{Principais dificuldades:}
           \begin{itemize}
-              \item Falta de dados confiáveis para planejamento de compras;
-              \item Compras emergenciais com custo elevado;
+              \item Falta de dados confiáveis para planejamento de compras.
+              \item Compras emergenciais com custo elevado.
               \item Dificuldade em alinhar demanda com fornecedores.
           \end{itemize}
 \end{itemize}
@@ -430,18 +431,18 @@ duas categorias: desempenho dos modelos preditivos e desempenho do sistema.
     \item \textbf{Objetivos:}
           \begin{itemize}
               \item Cadastrar e gerenciar as empresas (hospitais) que utilizam
-                    a plataforma;
+                    a plataforma.
               \item Aprovar ou rejeitar solicitações de acesso enviadas pelo
-                    formulário de interesse;
+                    formulário de interesse.
               \item Garantir o correto isolamento dos dados entre as empresas
                     cadastradas.
           \end{itemize}
     \item \textbf{Principais dificuldades:}
           \begin{itemize}
               \item Necessidade de validar se a solicitação de acesso é legítima
-                    antes de aprovar;
+                    antes de aprovar.
               \item Garantir que cada empresa tenha acesso apenas aos seus
-                    próprios dados;
+                    próprios dados.
               \item Manter o controle sobre quais empresas estão ativas ou
                     inativas na plataforma.
           \end{itemize}
@@ -450,20 +451,30 @@ duas categorias: desempenho dos modelos preditivos e desempenho do sistema.
 \subsection{Casos de Uso Principais}
 Esta seção apresenta os principais casos de uso do sistema, organizados
 por perfil de acesso. O primeiro diagrama ilustra as interações do perfil
-Usuário, responsável pela consulta de previsões e visualização do dashboard.
-O segundo diagrama apresenta as interações do perfil Administrador, que
-possui acesso às funcionalidades de gestão e importação de dados.
+Usuário, que consulta o dashboard e as previsões e exporta relatórios. O
+segundo apresenta o perfil Administrador, que herda os casos de uso do
+Usuário e acrescenta a importação de dados, a chave de integração, o
+treinamento dos modelos e a gestão de usuários, além do Sistema Hospitalar
+(ERP), que envia os consumos pela API. O terceiro apresenta o Super Admin,
+que analisa as solicitações de acesso enviadas pelos hospitais interessados
+e gerencia os hospitais da plataforma.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.8\textwidth]{Imagens/diagramas/Usuario_hospitalar_CDU.png}
-    \caption{Diagrama de casos de uso do perfil Usuário, contemplando as funcionalidades de Login, Dashboard, Painel de Previsões e Painel de Relatório.}
+    \includegraphics[height=0.4\textheight,keepaspectratio]{Imagens/diagramas/Usuario_hospitalar_CDU.png}
+    \caption{Diagrama de casos de uso do perfil Usuário.}
 \end{figure}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.8\textwidth]{Imagens/diagramas/Administrador_login_importar_dados_CDU.png}
-    \caption{Diagrama de casos de uso do perfil Administrador, contemplando acesso completo ao sistema incluindo gestão de usuários e importação de dados.}
+    \includegraphics[width=0.7\textwidth]{Imagens/diagramas/Administrador_login_importar_dados_CDU.png}
+    \caption{Diagrama de casos de uso do perfil Administrador.}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{Imagens/diagramas/Super_admin_CDU.png}
+    \caption{Diagrama de casos de uso do perfil Super Admin.}
 \end{figure}
 
 \subsection{Requisitos Funcionais (RF)}
@@ -482,48 +493,47 @@ possui acesso às funcionalidades de gestão e importação de dados.
     \bottomrule
     \endfoot
 
-    \rf{RF01}{O sistema deve permitir o cadastro e autenticação de usuários com perfis de acesso distintos, administrados e usuário.}
+    \rf{RF01}{O sistema deve permitir o cadastro e a autenticação de usuários com os perfis Administrador e Usuário. O Administrador cadastra os usuários da sua empresa. O administrador de um hospital recém-aprovado recebe por e-mail um link para definir a própria senha, e qualquer usuário pode recuperar a senha por e-mail.}
     \rf{RF02}{O sistema deve permitir a importação de bases históricas de
-        consumo hospitalar nas seguintes modalidades:
+        consumo hospitalar nas modalidades a seguir.
         \begin{enumerate}[label=\alph*)]
-            \item upload manual de arquivo nos formatos CSV ou Excel;
-            \item integração via API REST com o sistema hospitalar legado (ERP),
-                  com periodicidade de carga configurável pelo Administrador.
+            \item Upload manual de arquivo nos formatos CSV ou Excel (.xls e .xlsx), com até 50 MB. O Administrador escolhe se a importação é incremental ou completa (RN12).
+            \item Envio dos dados pelo sistema hospitalar (ERP) por meio de uma API REST autenticada por chave de integração, gerada pelo Administrador (RN13). Nessa modalidade é o sistema do hospital que define quando enviar os dados, e a importação é sempre incremental.
         \end{enumerate}
     }
     \rf{RF03}{O sistema deve permitir a visualização dos dados importados em tabelas e gráficos.}
-    \rf{RF04}{O sistema deve realizar validações básicas nos dados importados, como identificação de valores nulos e inconsistências.
+    \rf{RF04}{O sistema deve validar e tratar os dados importados antes de utilizá-los nas análises e previsões, contemplando no mínimo as etapas a seguir.
         \begin{enumerate}[label=\alph*)]
-            \item extração dos dados da fonte integrada;
-            \item padronização de nomes de campos e tipos de dados;
-            \item tratamento de valores nulos;
-            \item remoção de duplicidades;
-            \item detecção de inconsistências de formato, datas e quantidades;
-            \item agregação temporal dos dados para análise e previsão;
-            \item armazenamento dos dados tratados para uso analítico e preditivo.
+            \item Verificação das colunas obrigatórias (RN03).
+            \item Padronização dos nomes de campos e dos tipos de dados.
+            \item Descarte de linhas com campos obrigatórios vazios.
+            \item Remoção de linhas duplicadas.
+            \item Descarte de linhas com data inválida ou com quantidade ou valor não numérico, zerado ou negativo.
+            \item Agregação mensal do consumo por item e setor.
+            \item Armazenamento dos dados tratados para uso analítico e preditivo.
         \end{enumerate}
     }
-    \rf{RF05}{O sistema deve permitir a classificação dos itens conforme padrões de consumo definidos no projeto, como as classificações ABC e a classificação combinada ABC.}
-    \rf{RF06}{O sistema deve disponibilizar um pipeline de treinamento de modelos preditivos, contemplando no mínimo:
+    \rf{RF05}{O sistema deve classificar os itens conforme os padrões de consumo pela curva ABC (RN05), exibida no Dashboard. A API também calcula a classificação XYZ, que mede a variabilidade da demanda (RN14), e a matriz combinada ABC-XYZ, cuja exibição nas telas fica como evolução futura.}
+    \rf{RF06}{O sistema deve disponibilizar um pipeline de treinamento de modelos preditivos, contemplando no mínimo as etapas a seguir.
         \begin{enumerate}[label=\alph*)]
-            \item ingestão dos dados tratados;
-            \item seleção e preparação das variáveis;
-            \item engenharia de atributos;
-            \item separação entre dados de treino, validação e teste;
-            \item treinamento dos modelos de Machine Learning e séries temporais;
-            \item avaliação com métricas definidas;
-            \item registro dos resultados de treinamento.
+            \item Leitura dos dados tratados e montagem da série mensal de cada item.
+            \item Verificação do histórico mínimo de cada item (RN06).
+            \item Construção dos atributos de defasagem para os modelos de Machine Learning.
+            \item Validação temporal \textit{walk-forward}, sem divisão aleatória dos dados.
+            \item Treinamento dos modelos de Machine Learning e de séries temporais.
+            \item Avaliação com as métricas definidas e seleção do melhor modelo para cada item.
+            \item Registro dos resultados de treinamento.
         \end{enumerate}
     }
     \rf{RF07}{O sistema deve apresentar o desempenho dos modelos testados com base em métricas como RMSE, MAE e MAPE.}
-    \rf{RF08}{O sistema deve gerar previsões de consumo futuro para matérias e medicamentos.}
+    \rf{RF08}{O sistema deve gerar previsões de consumo futuro para materiais e medicamentos.}
     \rf{RF09}{O sistema deve apresentar um painel com gráficos, de forma a apoiar a tomada de decisão sobre estoque hospitalar.}
-    \rf{RF10}{O sistema deve permitir a exportação dos resultados das previsões e métricas em formato PDF.}
-    \rf{RF11}{O sistema deve permitir o retreinamento dos modelos a partir de novos dados históricos, de forma manual ou programada, mantendo registro de versões de modelo e resultados obtidos.}
+    \rf{RF10}{O sistema deve permitir a exportação dos relatórios de previsões e de consumo nos formatos PDF e Excel (.xlsx).}
+    \rf{RF11}{O sistema deve permitir que o Administrador retreine manualmente os modelos a partir de novos dados históricos, mantendo o registro das versões de modelo e dos resultados obtidos. A reativação de uma versão anterior é disponibilizada pela API.}
     \rf{RF12}{O sistema deve exibir uma mensagem informativa no Dashboard quando não houver dados importados, orientando o usuário a realizar a primeira importação.}
     \rf{RF13}{O sistema deve permitir que o Super Admin cadastre, edite e desative empresas (hospitais).}
-    \rf{RF14}{O sistema deve exibir na tela de login um botão de interesse, permitindo que um hospital informe e-mail, nome do responsável e nome do hospital.}
-    \rf{RF15}{O sistema deve permitir que o Super Admin visualize, aprove ou rejeite solicitações de acesso recebidas.}
+    \rf{RF14}{O sistema deve exibir na tela de login um botão de interesse, permitindo que um hospital informe o nome do responsável, o e-mail, o nome do hospital, o endereço, a cidade e a UF.}
+    \rf{RF15}{O sistema deve permitir que o Super Admin visualize, aprove ou rejeite solicitações de acesso recebidas. A aprovação cadastra o hospital e o seu primeiro Administrador.}
     \rf{RF16}{O sistema deve garantir isolamento total dos dados entre empresas, assegurando que usuários de uma empresa não acessem dados de outra.}
 \end{longtable}
 
@@ -554,38 +564,44 @@ possui acesso às funcionalidades de gestão e importação de dados.
 
 \subsection{Regras de Negócio}
 
-\begin{longtable}{p{0.10\textwidth} p{0.20\textwidth} p{0.60\textwidth}}
+\begin{longtable}{p{0.10\textwidth} >{\RaggedRight\arraybackslash}p{0.20\textwidth} p{0.60\textwidth}}
     \toprule
-    \textbf{Código} & \textbf{Categoria}  & \textbf{Descrição}                                                                                                                                                                                                                                                               \\
+    \textbf{Código} & \textbf{Categoria}  & \textbf{Descrição}                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          \\
     \midrule
     \endfirsthead
     \toprule
-    \textbf{Código} & \textbf{Categoria}  & \textbf{Descrição}                                                                                                                                                                                                                                                               \\
+    \textbf{Código} & \textbf{Categoria}  & \textbf{Descrição}                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          \\
     \midrule
     \endhead
 
     RN01            & Controle de Acesso  & O sistema possui três perfis de acesso. O Super Admin gerencia empresas e aprova solicitações de acesso. O Administrador cadastra, edita e inativa usuários dentro da sua própria
-    empresa. O Usuário acessa apenas as funcionalidades de consulta.                                                                                                                                                                                                                                                         \\\midrule
+    empresa. O Usuário acessa apenas as funcionalidades de consulta.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    \\\midrule
 
-    RN02            & Controle de Acesso  & Apenas usuários com perfil Administrador podem realizar importações de dados, ficando restritos exclusivamente aos dados da empresa à qual pertencem.                                                                                                                            \\\midrule
+    RN02            & Controle de Acesso  & Apenas usuários com perfil Administrador podem realizar importações de dados, ficando restritos exclusivamente aos dados da empresa à qual pertencem.                                                                                                                                                                                                                                                                                                                                                                                       \\\midrule
 
-    RN03            & Validação de Dados  & Os arquivos importados devem conter obrigatoriamente as colunas: código do item, descrição do item, data, quantidade de consumo e local de estoque. Caso alguma dessas colunas não seja identificada, a importação é rejeitada e o usuário é notificado com a descrição do erro. \\\midrule
+    RN03            & Validação de Dados  & Os dados importados devem conter obrigatoriamente as colunas código do item, descrição do item, data, quantidade, valor e setor. Nomes alternativos usuais, como ``qtd'' ou ``local de estoque'', são reconhecidos automaticamente. Unidade de medida, grupo, subgrupo e classe do material são opcionais. Se uma coluna obrigatória não for encontrada, a importação é rejeitada e o usuário é notificado com a descrição do erro. Linhas com dados inválidos são descartadas individualmente e contabilizadas no histórico da importação. \\\midrule
 
-    RN04            & Exportação          & A exportação de relatórios está disponível para todos os perfis de usuário, nos formatos PDF e Excel (.xlsx).                                                                                                                                                                    \\\midrule
+    RN04            & Exportação          & A exportação de relatórios está disponível para todos os perfis de usuário, nos formatos PDF e Excel (.xlsx).                                                                                                                                                                                                                                                                                                                                                                                                                               \\\midrule
 
-    RN05            & Classificação ABC   & A classificação ABC dos itens segue as faixas de mercado: Classe A — primeiros 70\% do valor acumulado de consumo; Classe B — próximos 20\%; Classe C — últimos 10\%.                                                                                                            \\\midrule
+    RN05            & Classificação ABC   & A classificação ABC dos itens segue as faixas de mercado. A Classe A reúne os itens que somam os primeiros 70\% do valor acumulado de consumo, a Classe B os próximos 20\% e a Classe C os últimos 10\%.                                                                                                                                                                                                                                                                                                                                    \\\midrule
 
-    RN06            & Modelo Preditivo    & O sistema somente gera previsões para itens que possuam histórico de consumo de no mínimo 3 meses de dados válidos após o tratamento.                                                                                                                                            \\\midrule
+    RN06            & Modelo Preditivo    & O sistema somente gera previsões para itens que possuam histórico de consumo de no mínimo 3 meses de dados válidos após o tratamento.                                                                                                                                                                                                                                                                                                                                                                                                       \\\midrule
 
-    RN07            & Dashboard           & O sistema deve exibir uma mensagem informativa no Dashboard quando não houver dados importados, orientando o usuário a realizar a primeira importação.                                                                                                                           \\\midrule
+    RN07            & Dashboard           & O sistema deve exibir uma mensagem informativa no Dashboard quando não houver dados importados, orientando o usuário a realizar a primeira importação.                                                                                                                                                                                                                                                                                                                                                                                      \\\midrule
 
-    RN08            & Isolamento de Dados & Cada empresa acessa exclusivamente seus próprios dados; nenhum usuário pode visualizar ou manipular dados de outra empresa                                                                                                                                                       \\\midrule
+    RN08            & Isolamento de Dados & Cada empresa acessa exclusivamente seus próprios dados, e nenhum usuário pode visualizar ou manipular dados de outra empresa.                                                                                                                                                                                                                                                                                                                                                                                                               \\\midrule
 
-    RN09            & Gestão de Empresas  & Somente o Super Admin pode cadastrar, editar e desativar empresas no sistema.                                                                                                                                                                                                    \\\midrule
+    RN09            & Gestão de Empresas  & Somente o Super Admin pode cadastrar, editar e desativar empresas no sistema.                                                                                                                                                                                                                                                                                                                                                                                                                                                               \\\midrule
 
-    RN10            & Aprovação de Acesso & Solicitações de interesse recebidas pelo formulário do login ficam com status "pendente" até aprovação ou rejeição explícita pelo Super Admin                                                                                                                                    \\\midrule
+    RN10            & Aprovação de Acesso & Solicitações de interesse recebidas pelo formulário do login ficam com status ``pendente'' até a aprovação ou rejeição explícita pelo Super Admin.                                                                                                                                                                                                                                                                                                                                                                                          \\\midrule
 
-    RN11            & Conta Super Admin   & As credenciais do Super Admin são configuradas via variável de ambiente e gerenciadas fora do banco de dados de usuários comuns, não sendo possível criá-las ou alterá-las pela interface do sistema                                                                             \\
+    RN11            & Conta Super Admin   & As credenciais do Super Admin são definidas por variáveis de ambiente do servidor. Na inicialização, o sistema cria essa conta com o perfil Super Admin, vinculada a uma empresa interna da plataforma, caso ela ainda não exista. Não é possível criar outro Super Admin pela interface do sistema.                                                                                                                                                                                                                                        \\\midrule
+
+    RN12            & Modos de Importação & Na importação incremental, os registros do arquivo são acrescentados à base de consumo do hospital. Na importação completa, a base passa a ser exatamente o conteúdo do arquivo, e os consumos de importações anteriores só são apagados depois que o arquivo inteiro é gravado com sucesso. Se a importação falhar, em qualquer modo, a base anterior permanece intacta.                                                                                                                                                                   \\\midrule
+
+    RN13            & Chave de Integração & Cada hospital possui no máximo uma chave de integração ativa, gerada e revogada apenas pelo Administrador. A chave completa é exibida uma única vez, no momento da geração, e o sistema armazena somente o seu hash. Gerar uma nova chave revoga a anterior.                                                                                                                                                                                                                                                                                \\\midrule
+
+    RN14            & Classificação XYZ   & A classificação XYZ usa o coeficiente de variação do consumo mensal do item. Classe X para coeficiente até 0,5 (demanda previsível), classe Y até 1,0 (intermediária) e classe Z acima de 1,0 (errática).                                                                                                                                                                                                                                                                                                                                   \\
 
     \bottomrule
 \end{longtable}
@@ -597,7 +613,9 @@ O projeto apresenta algumas limitações que devem ser consideradas. A primeira 
 \noindent{Outra limitação está relacionada à possível dificuldade de integração com sistemas hospitalares
     existentes uma vez que diferentes instituições utilizam sistemas de gestão distintos.}\\
 
-\noindent{Além disso, o escopo do projeto poderá ser limitado a determinados tipos de insumos hospitalares, não abrangendo necessariamente todos os materiais utilizados em um hospital.}
+\noindent{Além disso, o escopo do projeto poderá ser limitado a determinados tipos de insumos hospitalares, não abrangendo necessariamente todos os materiais utilizados em um hospital.}\\
+
+\noindent{Por fim, a previsão é exclusivamente mensal, para os próximos 3 meses. A previsão diária, voltada à reposição de curto prazo, chegou a ser prototipada, mas não foi disponibilizada por não passar pela mesma validação \textit{walk-forward} da previsão mensal, e fica registrada como evolução futura.}
 
 % -------------------------------------------------
 \section{Fluxos e Comportamento do Sistema}
@@ -607,8 +625,8 @@ O projeto apresenta algumas limitações que devem ser consideradas. A primeira 
 O diagrama a seguir apresenta o fluxo principal do usuário no sistema.
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.2\textwidth]{Imagens/diagramas/Atividades_usuario.png}
-    \caption{Diagrama de atividades do fluxo principal do usuário, desde a autenticação até a visualização do painel de relatórios.}
+    \includegraphics[height=0.72\textheight,keepaspectratio]{Imagens/diagramas/Atividades_usuario.png}
+    \caption{Diagrama de atividades do fluxo principal do usuário, desde a autenticação até a consulta das previsões e a exportação de relatórios.}
     \label{fig:fluxo-usuario}
 \end{figure}
 
@@ -617,8 +635,8 @@ O diagrama a seguir apresenta o fluxo principal do usuário no sistema.
 O diagrama a seguir apresenta o fluxo principal do administrador no sistema.
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.75\textwidth]{Imagens/diagramas/atividades_administrador.png}
-    \caption{Diagrama de atividades do fluxo principal do administrador, desde a autenticação até a importação de dados no sistema.}
+    \includegraphics[height=0.72\textheight,keepaspectratio]{Imagens/diagramas/Atividades_administrador.png}
+    \caption{Diagrama de atividades do fluxo principal do administrador, desde a autenticação até a importação de dados, o treinamento dos modelos e a análise das previsões.}
     \label{fig:fluxo-administrador}
 \end{figure}
 
@@ -632,23 +650,31 @@ inválidas e permite nova tentativa. O acesso não é concedido.
 
 \vspace{0.4cm}
 \noindent\textbf{FA02 — Arquivo de importação inválido} \\
-\textbf{Condição:} O arquivo CSV não contém as colunas obrigatórias ou
-possui dados corrompidos. \\
-\textbf{Resposta do sistema:} Rejeita a importação, exibe a descrição do
-erro ao Administrador e mantém o histórico de dados anterior intacto.
+\textbf{Condição:} O arquivo tem formato não suportado, excede o tamanho
+máximo, não contém as colunas obrigatórias ou possui linhas com dados
+inválidos. \\
+\textbf{Resposta do sistema:} Se o problema for no arquivo como um todo, a
+importação é rejeitada, a descrição do erro é exibida ao Administrador e
+os dados anteriores permanecem intactos. Se o problema estiver apenas em
+algumas linhas, elas são descartadas, as demais são importadas e o
+histórico da importação informa quantas linhas foram descartadas e o
+motivo de cada uma.
 
 \vspace{0.4cm}
 \noindent\textbf{FA03 — Dados insuficientes para previsão} \\
 \textbf{Condição:} Um ou mais itens possuem menos de 3 meses de histórico
 de consumo válido. \\
 \textbf{Resposta do sistema:} Gera previsões apenas para os itens com
-histórico suficiente e exibe aviso indicando quais itens foram omitidos.
+histórico suficiente. Se nenhum item tiver histórico suficiente, a tela de
+Previsões informa que é preciso ter materiais com pelo menos 3 meses de
+histórico. A lista dos itens omitidos, com o motivo de cada um, é
+disponibilizada pela API.
 
 \vspace{0.4cm}
 \noindent\textbf{FA04 — Sessão expirada} \\
-\textbf{Condição:} O usuário permanece inativo por um período prolongado. \\
-\textbf{Resposta do sistema:} Encerra a sessão automaticamente e redireciona
-o usuário para a tela de Login.
+\textbf{Condição:} O token de acesso expira, 60 minutos após o login. \\
+\textbf{Resposta do sistema:} Na requisição seguinte, informa que a sessão
+expirou e redireciona o usuário para a tela de Login.
 
 \vspace{0.4cm}
 \noindent\textbf{FA05 — Acesso não autorizado} \\
@@ -657,12 +683,24 @@ funcionalidade restrita ao Administrador. \\
 \textbf{Resposta do sistema:} Bloqueia o acesso e exibe mensagem informando
 que o usuário não possui permissão para acessar o recurso solicitado.
 
+\vspace{0.4cm}
+\noindent\textbf{FA06 — Usuário ou hospital desativado} \\
+\textbf{Condição:} O usuário ou o hospital ao qual ele pertence é
+desativado, antes do login ou durante uma sessão aberta. \\
+\textbf{Resposta do sistema:} Recusa o login. Para o hospital desativado, a
+mensagem informa que o acesso do hospital está desativado. Para o usuário
+inativo, a mensagem é a mesma de credenciais inválidas, para não revelar
+quais contas existem. Se houver uma sessão aberta, ela deixa de
+valer na requisição seguinte e o usuário é levado à tela de Login. As
+chaves de integração de um hospital desativado também deixam de ser
+aceitas.
+
 % -------------------------------------------------
-\section{Mockups e Experiência do Usuário (UX)}
+\section{Telas e Experiência do Usuário (UX)}
 
 \subsection{Fluxo de Navegação}
 
-O diagrama a seguir apresenta o fluxo de navegação entre as telas do sistema, evidenciando quais são acessíveis a todos os perfis de usuário e quais são restritas ao perfil Administrador.
+O diagrama a seguir apresenta o fluxo de navegação entre as telas do sistema, evidenciando as telas públicas, as acessíveis ao Usuário e ao Administrador, as restritas ao Administrador e a exclusiva do Super Admin, além dos fluxos de definição e de recuperação de senha por e-mail.
 
 \begin{figure}[H]
     \centering
@@ -671,95 +709,110 @@ O diagrama a seguir apresenta o fluxo de navegação entre as telas do sistema, 
     \label{fig:fluxo-navegacao}
 \end{figure}
 
-\noindent{A navegação parte sempre da tela de \textbf{Login}. A partir dela, novos hospitais podem acessar o formulário de \textbf{Solicitação de Acesso} sem necessidade de autenticação. Após autenticação bem-sucedida, o usuário é direcionado ao \textbf{Dashboard}, que funciona como hub central do sistema. A partir dele, todos os perfis podem acessar \textbf{Previsões} e \textbf{Exportar Relatório}. As telas de \textbf{Importar Dados} e \textbf{Gestão de Usuários} são acessíveis exclusivamente ao perfil Administrador. O perfil \textbf{Super Usuário} acessa exclusivamente a tela de \textbf{Gestão de Hospitais}, onde gerencia as instituições cadastradas e analisa as solicitações de acesso pendentes.}
+\noindent{A navegação parte sempre da tela de \textbf{Login}. A partir dela, novos hospitais podem acessar o formulário de \textbf{Solicitação de Acesso} sem necessidade de autenticação. Após autenticação bem-sucedida, o usuário é direcionado ao \textbf{Dashboard}, que funciona como hub central do sistema. A partir dele, todos os perfis podem acessar \textbf{Previsões} e \textbf{Exportar Relatório}. As telas de \textbf{Importar Dados} e \textbf{Gestão de Usuários} são acessíveis exclusivamente ao perfil Administrador. O perfil \textbf{Super Admin} acessa exclusivamente a tela de \textbf{Gestão de Hospitais}, onde gerencia as instituições cadastradas e analisa as solicitações de acesso pendentes. A tela de \textbf{Configurações} está disponível para todos os perfis. As telas de \textbf{Definir Senha} e \textbf{Redefinir Senha} são públicas e abertas pelos links enviados por e-mail, e o link ``Esqueceu a senha?'' da tela de Login inicia a recuperação.}
 
-\subsection{Wireframes ou Mockups das Telas}
+\subsection{Telas do Sistema}
 
-O sistema é composto por 5 telas principais, descritas a seguir com suas respectivas funcionalidades e ações disponíveis ao usuário.
+As telas do sistema são descritas a seguir com as suas funcionalidades e as ações disponíveis ao usuário. As imagens são capturas do sistema implementado, executado com a base de consumo usada no desenvolvimento. Os nomes e e-mails de pessoas foram substituídos por valores fictícios.
 
 \paragraph{Dashboard}
-Inicialmente exibida vazia, pois ainda não há dados importados. Após a realização da importação, o dashboard é carregado com as principais visões: KPIs, gráficos de consumo mensal, consumo por local de estoque e classificação ABC dos itens.
+Enquanto não há dados importados, exibe uma mensagem que orienta a primeira importação. Após a importação, apresenta os indicadores de valor e quantidade consumidos, a variação em relação ao período anterior e a previsão do próximo mês, além dos gráficos de consumo mensal, de consumo por setor e da classificação ABC dos itens, com filtros por período, setor e material.
 
-\textit{Ações principais:} visualizar KPIs, analisar gráficos de consumo e acompanhar a classificação ABC dos itens.
+\textit{Ações principais:} filtrar os dados, visualizar os indicadores, analisar os gráficos de consumo e acompanhar a classificação ABC dos itens.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.8\textwidth]{Imagens/Mockups/Dasdboard.png}
+    \includegraphics[width=0.85\textwidth,height=0.6\textheight,keepaspectratio]{Imagens/Telas/dashboard.png}
     \caption{Tela de Dashboard.}
 \end{figure}
 
 \paragraph{Importar Dados}
-Tela destinada à importação de dados para a plataforma, em formato CSV ou por meio da configuração de uma API com periodicidade de carga programável. O sistema realiza validações automáticas (valores nulos, duplicidades, formato de datas, tipos de dados, inconsistências e agregação temporal) e exibe um histórico das importações realizadas.
+Tela destinada à importação de arquivos CSV ou Excel com o histórico de consumo, nos modos incremental ou completo. O processamento ocorre em segundo plano, e o sistema realiza validações automáticas (colunas obrigatórias, valores nulos, duplicidades, datas, quantidades e valores) antes de agregar os dados por mês. A tela exibe o histórico das importações realizadas, inclusive as recebidas pela API de integração, com a quantidade de linhas válidas e descartadas. Na mesma tela, o Administrador gera ou revoga a chave da API de integração e copia um exemplo de chamada para configurar o sistema do hospital.
 
-\textit{Ações principais:} importar arquivo CSV, configurar integração via API, agendar periodicidade de carga e consultar histórico de importações.
+\textit{Ações principais:} importar arquivo CSV ou Excel, escolher o modo de importação, consultar o histórico de importações e gerenciar a chave da API de integração.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.8\textwidth]{Imagens/Mockups/Importar_Dados.png}
+    \includegraphics[width=0.85\textwidth,height=0.6\textheight,keepaspectratio]{Imagens/Telas/importar.png}
     \caption{Tela de Importar Dados.}
 \end{figure}
 
 \paragraph{Previsões}
-Núcleo do sistema. Nesta tela é possível visualizar as previsões de consumo geradas pelos modelos preditivos, por meio de gráficos de tendência e uma tabela com os materiais e suas respectivas previsões.
+Núcleo do sistema. Apresenta uma tabela com os materiais e a previsão de consumo dos próximos 3 meses e, para o material selecionado, um gráfico com o consumo realizado, a previsão e a faixa de mínimo e máximo, além do algoritmo escolhido e do seu erro médio. O botão \textbf{Comparar com o real} sobrepõe ao consumo realizado o que o modelo previu na validação, permitindo avaliar visualmente a qualidade da previsão. O Administrador também dispara o treinamento dos modelos nesta tela.
 
-\textit{Ações principais:} visualizar gráficos de previsão de consumo e consultar a tabela de materiais com suas previsões estimadas.
+\textit{Ações principais:} consultar a tabela de previsões, analisar o gráfico de cada material, comparar o previsto com o realizado e, para o Administrador, treinar os modelos.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.8\textwidth]{Imagens/Mockups/Previsoes.png}
+    \includegraphics[width=0.85\textwidth,height=0.6\textheight,keepaspectratio]{Imagens/Telas/previsoes.png}
     \caption{Tela de Previsões.}
 \end{figure}
 
 \paragraph{Exportar Relatório}
-Tela com opções de relatórios disponíveis para exportação nos formatos PDF e Excel (.xlsx), acessível para todos os perfis de usuário.
+Tela acessível para todos os perfis, na qual o usuário escolhe entre o relatório de previsões e o relatório de consumo, define o período no caso do consumo e exporta nos formatos PDF ou Excel (.xlsx). No relatório de previsões, as colunas trazem os meses previstos por extenso.
 
-\textit{Ações principais:} selecionar tipo de relatório e exportar nos formatos PDF ou Excel (.xlsx).
+\textit{Ações principais:} selecionar o tipo de relatório, definir o período e exportar nos formatos PDF ou Excel (.xlsx).
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.8\textwidth]{Imagens/Mockups/Exportar_Relatorios.png}
+    \includegraphics[width=0.85\textwidth]{Imagens/Telas/exportar.png}
     \caption{Tela de Exportar Relatório.}
 \end{figure}
 
 \paragraph{Gestão de Usuários}
-Tela destinada ao cadastro de usuários, onde é definido o nível de acesso de cada um. O perfil Usuário tem acesso às telas Dashboard, Previsões e Exportar Relatório. O perfil Administrador possui acesso completo às funcionalidades da empresa. O perfil Super Admin é configurado via ambiente e possui acesso
-irrestrito à plataforma, incluindo a Gestão de Empresas.
+Tela destinada ao cadastro de usuários, onde é definido o nível de acesso de cada um. O perfil Usuário tem acesso às telas Dashboard, Previsões e Exportar Relatório. O perfil Administrador possui acesso completo às funcionalidades da empresa. O Super Admin não aparece nesta tela, pois pertence à plataforma e não a um hospital.
 
 \textit{Ações principais:} cadastrar, editar e inativar usuários e definir perfil de acesso.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.8\textwidth]{Imagens/Mockups/Gestao_Usuarios.png}
+    \includegraphics[width=0.85\textwidth]{Imagens/Telas/usuarios.png}
     \caption{Tela de Gestão de Usuários.}
 \end{figure}
 
 \paragraph{Gestão de Hospitais}
-Tela exclusiva do Super Usuário. Apresenta um painel com quatro indicadores no topo: total de instituições ativas, pendentes, inativas e o total geral cadastrado na plataforma. Abaixo, uma tabela lista todas as instituições com as colunas Responsável, E-mail, Hospital, Status e Ações. O filtro \textit{Todos os status} permite segmentar a listagem por situação. Para registros com status \textbf{Ativo} ou \textbf{Inativo}, a ação disponível é \textbf{Editar}. Para registros com status \textbf{Pendente}, os botões \textbf{Aprovar} e \textbf{Reprovar} substituem o Editar, permitindo ao Super Usuário analisar e deliberar sobre cada solicitação de acesso.
+Tela exclusiva do Super Admin. Apresenta no topo quatro indicadores, com o total de instituições ativas, de solicitações pendentes, de instituições inativas e o total geral cadastrado na plataforma. Abaixo, uma tabela lista todas as instituições com as colunas Responsável, E-mail, Hospital, Status e Ações. O filtro \textit{Todos os status} permite segmentar a listagem por situação. Para registros com status \textbf{Ativo} ou \textbf{Inativo}, a ação disponível é \textbf{Editar}. Para registros com status \textbf{Pendente}, os botões \textbf{Aprovar} e \textbf{Reprovar} substituem o Editar, permitindo ao Super Admin analisar e deliberar sobre cada solicitação de acesso.
 
 \textit{Ações principais:} visualizar indicadores de instituições, buscar hospital, filtrar por status, editar instituições ativas ou inativas e aprovar ou reprovar solicitações pendentes.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.8\textwidth]{Imagens/Mockups/Gestao_Hospitais.png}
-    \caption{Tela de Gestão de Hospitais — Super Usuário.}
+    \includegraphics[width=0.85\textwidth]{Imagens/Telas/hospitais.png}
+    \caption{Tela de Gestão de Hospitais — Super Admin.}
     \label{fig:gestao-hospitais}
 \end{figure}
 
 \paragraph{Solicitação de Acesso}
-Tela pública acessível a partir da tela de Login, destinada a instituições interessadas em utilizar a plataforma. O formulário solicita três informações: Responsável pelo Contato, E-mail e Nome da Instituição. Após o envio, a solicitação é registrada no sistema com status \textbf{Pendente} e fica disponível para análise na tela de Gestão de Hospitais do Super Usuário.
+Tela pública acessível a partir da tela de Login, destinada a instituições interessadas em utilizar a plataforma. O formulário solicita o nome do responsável pelo contato, o e-mail, o nome da instituição, o endereço, a cidade e a UF. Após o envio, a solicitação é registrada no sistema com status \textbf{Pendente} e fica disponível para análise na tela de Gestão de Hospitais do Super Admin. Para evitar abuso do formulário público, cada endereço IP pode enviar no máximo cinco solicitações por minuto.
 
 \textit{Ações principais:} preencher dados da instituição e enviar solicitação de acesso.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.8\textwidth]{Imagens/Mockups/Solicitacao_Acesso.png}
+    \includegraphics[width=0.85\textwidth]{Imagens/Telas/solicitacao.png}
     \caption{Tela de Solicitação de Acesso.}
     \label{fig:solicitacao-acesso}
 \end{figure}
 
+\paragraph{Configurações}
+Tela disponível para todos os perfis, na qual o usuário altera o próprio nome, o e-mail de acesso e a senha. A troca de e-mail e a troca de senha exigem a confirmação da senha atual.
+
+\textit{Ações principais:} atualizar os dados pessoais e trocar a senha.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Imagens/Telas/configuracoes.png}
+    \caption{Tela de Configurações (Minha conta).}
+\end{figure}
+
+\paragraph{Definir Senha e Redefinir Senha}
+Telas públicas abertas pelos links enviados por e-mail. A tela de Definir Senha é usada pelo Administrador de um hospital recém-aprovado para criar a senha e ativar a conta. A tela de Redefinir Senha é usada por quem solicitou a recuperação pelo link ``Esqueceu a senha?'' da tela de Login. Os links expiram e não servem como sessão de acesso.
+
+\textit{Ações principais:} definir uma nova senha a partir do link recebido por e-mail.
+
 \subsection{Fluxo de Interação do Usuário}
 
-Serão apresentados dois fluxos de interação: o do Administrador e o do Usuário.
+Serão apresentados três fluxos de interação, do Administrador, do Usuário e do Super Admin.
 
 \vspace{0.4cm}
 \noindent\textbf{Ator:} Administrador \\
@@ -770,11 +823,13 @@ Serão apresentados dois fluxos de interação: o do Administrador e o do Usuár
     \item O sistema valida as credenciais e redireciona para o Dashboard.
     \item O Dashboard exibe mensagem informando que não há dados importados.
     \item Administrador navega até a tela Importar Dados.
-    \item Administrador seleciona o arquivo CSV com o histórico de consumo.
-    \item O sistema realiza as validações automáticas dos dados.
-    \item Importação concluída — o sistema confirma e registra no histórico.
-    \item Administrador retorna ao Dashboard, que agora exibe KPIs e gráficos.
+    \item Administrador seleciona o arquivo CSV ou Excel com o histórico de consumo e o modo de importação.
+    \item O sistema processa o arquivo em segundo plano e realiza as validações automáticas dos dados.
+    \item Ao final, o histórico de importações mostra a importação concluída, com as linhas válidas e as descartadas.
+    \item Administrador retorna ao Dashboard, que agora exibe os indicadores e os gráficos.
     \item Administrador analisa o consumo mensal e a classificação ABC dos itens.
+    \item Administrador navega até a tela Previsões e dispara o treinamento dos modelos.
+    \item Ao fim do treinamento, a tela exibe as previsões dos próximos 3 meses.
 \end{enumerate}
 
 \vspace{0.4cm}
@@ -790,15 +845,15 @@ Serão apresentados dois fluxos de interação: o do Administrador e o do Usuár
 \end{enumerate}
 
 \vspace{0.4cm}
-\noindent\textbf{Ator:} Super Usuário \\
+\noindent\textbf{Ator:} Super Admin \\
 \textbf{Objetivo:} Analisar e aprovar uma solicitação de acesso de novo hospital.
 
 \begin{enumerate}
-    \item Super Usuário acessa o sistema e realiza login com suas credenciais.
+    \item Super Admin acessa o sistema e realiza login com suas credenciais.
     \item O sistema valida as credenciais e redireciona para a tela de Gestão de Hospitais.
-    \item Super Usuário visualiza os indicadores no topo da tela e identifica instituições com status Pendente.
-    \item Super Usuário localiza a solicitação na tabela e analisa os dados da instituição.
-    \item Super Usuário clica em \textbf{Aprovar} — o sistema atualiza o status da instituição para Ativo e os indicadores são atualizados.
+    \item Super Admin visualiza os indicadores no topo da tela e identifica instituições com status Pendente.
+    \item Super Admin localiza a solicitação na tabela e analisa os dados da instituição.
+    \item Super Admin clica em \textbf{Aprovar}. O sistema cadastra o hospital com status Ativo, cria o seu primeiro Administrador, envia a ele por e-mail o link para definir a senha e atualiza os indicadores.
 \end{enumerate}
 
 % -------------------------------------------------
@@ -810,13 +865,17 @@ Serão apresentados dois fluxos de interação: o do Administrador e o do Usuár
 
 O diagrama de contexto apresenta o sistema como uma caixa preta, evidenciando
 os atores que interagem com ele e os sistemas externos envolvidos. O perfil
-Usuário consulta previsões e exporta relatórios, enquanto o Administrador
-gerencia dados e usuários. O sistema consome dados históricos de um sistema
-hospitalar externo (ERP/legado) via API REST ou arquivo CSV.
+Usuário consulta o dashboard e as previsões e exporta relatórios. O
+Administrador, além disso, importa dados, treina os modelos e gerencia os
+usuários do seu hospital. O Super Admin gerencia os hospitais e as
+solicitações de acesso. O sistema recebe os dados de consumo do sistema
+hospitalar (ERP), por arquivo CSV ou Excel exportado do ERP ou por envio
+direto à API de integração, e utiliza um serviço externo de e-mail (SMTP)
+para os links de definição e recuperação de senha.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.75\textwidth]{Imagens/c4/C4_Contexto.png}
+    \includegraphics[width=0.85\textwidth]{Imagens/c4/C4_Contexto.png}
     \caption{Diagrama de Contexto C4 — visão macro do sistema e suas interações externas.}
     \label{fig:c4-contexto}
 \end{figure}
@@ -824,19 +883,19 @@ hospitalar externo (ERP/legado) via API REST ou arquivo CSV.
 \subsubsection{Nível 2: Diagrama de Containers}
 
 O diagrama de containers decompõe o sistema em suas unidades de execução
-independentes. A aplicação web (React/Next.js) comunica-se com a API REST
-(FastAPI) via HTTPS. A API orquestra o Serviço de ML (LightGBM/Skforecast/Statsmodels)
-e persiste os dados no banco PostgreSQL via SQLAlchemy. Adicionalmente, o
-Job de Sincronização de Feriados (APScheduler) realiza uma consulta anual à
-API externa \textit{feriados.dev}, que fornece feriados nacionais, estaduais
-e municipais, e persiste os dados em uma tabela dedicada no banco PostgreSQL.
-Dessa forma, o Serviço de ML consome os feriados diretamente do banco de dados
-durante a engenharia de atributos do modelo preditivo, eliminando a dependência
-de chamadas externas em tempo de inferência.
+independentes, todas executadas como containers Docker. O acesso do
+navegador chega por HTTPS à Cloudflare, que o encaminha por um túnel ao
+proxy reverso Caddy, responsável por direcionar cada endereço ao container
+correto e aplicar os cabeçalhos de segurança. A aplicação web (Next.js)
+comunica-se com a API REST (FastAPI), que executa o Serviço de ML
+(LightGBM e Statsmodels) em segundo plano, no próprio processo, de modo que
+o treinamento não bloqueia as requisições do usuário. A API persiste os
+dados no banco PostgreSQL via SQLAlchemy e envia e-mails por SMTP. Os logs
+dos containers são enviados ao Amazon CloudWatch.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.65\textwidth]{Imagens/c4/C4_Containers.png}
+    \includegraphics[height=0.78\textheight,keepaspectratio]{Imagens/c4/C4_Containers.png}
     \caption{Diagrama de Containers C4 — arquitetura de alto nível e decisões tecnológicas.}
     \label{fig:c4-containers}
 \end{figure}
@@ -844,34 +903,57 @@ de chamadas externas em tempo de inferência.
 \subsubsection{Nível 3: Diagrama de Componentes}
 
 O diagrama de componentes detalha a estrutura interna da API REST, principal
-container do sistema. São oito módulos com responsabilidades distintas:
-Autenticação, Gestão de Usuários, Importação, Validação e Tratamento,
-Previsão, Dashboard, Exportação de Relatórios e Sincronização de Feriados.
-O Módulo de Previsão aciona o Serviço de ML, que consome os dados de
-feriados diretamente do banco de dados durante a etapa de engenharia de
-atributos. A consulta à API externa \textit{feriados.dev} é de
-responsabilidade exclusiva do Módulo de Sincronização de Feriados, que
-realiza essa operação uma vez ao ano e persiste os dados em uma tabela
-dedicada no PostgreSQL.
+container do sistema. Os módulos são Autenticação, Gestão de Usuários,
+Gestão de Empresas, Importação, Integração por API, Validação e Tratamento,
+Consultas (consumos e itens), Dashboard, Previsão e Exportação de
+Relatórios. Eles se apoiam em serviços transversais de segurança (JWT,
+\textit{hash} de senhas e limite de requisições), de logs estruturados e de
+envio de e-mail. O Módulo de Previsão aciona o Serviço de ML, que lê as
+séries de consumo tratado do banco de dados, avalia os algoritmos e grava o
+modelo treinado e as previsões.
 
-\begin{figure}[H]
+\begin{figure}[p]
     \centering
-    \includegraphics[width=1.10\textwidth]{Imagens/c4/C4_Componentes.png}
+    \includegraphics[width=0.82\textheight,angle=90]{Imagens/c4/C4_Componentes.png}
     \caption{Diagrama de Componentes C4 — estrutura interna da API REST (FastAPI).}
     \label{fig:c4-componentes}
 \end{figure}
 
-\FloatBarrier
 \subsection{Modelo de Dados}
 
 O sistema utiliza um banco de dados relacional PostgreSQL, organizado em
-11 tabelas. Todas as tabelas de dados operacionais possuem o campo
-\texttt{empresa\_id} para garantir o isolamento completo entre as
-empresas cadastradas na plataforma.
+14 tabelas, cuja estrutura é versionada por migrações do Alembic. Todas as
+tabelas de dados operacionais possuem o campo \texttt{empresa\_id} para
+garantir o isolamento completo entre as empresas cadastradas na
+plataforma. As tabelas e suas finalidades são descritas a seguir.
 
-\begin{figure}[H]
+\begin{itemize}
+    \item \textbf{Cadastro e acesso.} \texttt{empresas} guarda os hospitais e a
+          sua situação (ativo ou inativo), \texttt{usuarios} guarda os usuários,
+          o perfil e o \textit{hash} da senha, \texttt{solicitacoes\_acesso}
+          guarda os pedidos do formulário público e \texttt{chaves\_integracao}
+          guarda o \textit{hash} da chave da API de cada hospital.
+    \item \textbf{Dados de consumo.} \texttt{importacoes} registra o histórico
+          de cada importação (origem, modo, situação e contagem de linhas),
+          \texttt{itens} é o catálogo de materiais de cada hospital,
+          \texttt{consumos} guarda os registros importados com a data de cada
+          lançamento, \texttt{consumos\_tratados} guarda o consumo agregado por
+          item, mês e setor e \texttt{classificacao\_abc} guarda a classe ABC de
+          cada item.
+    \item \textbf{Modelos e previsões.} \texttt{modelos\_treinados} registra as
+          versões de modelo com o algoritmo e as métricas de cada item,
+          \texttt{previsoes} guarda as previsões mensais e
+          \texttt{previsoes\_diarias} guarda as previsões do protótipo diário,
+          que não é exibido nas telas.
+    \item \textbf{Apoio.} \texttt{feriados} guarda os feriados carregados por
+          script, ainda não utilizados pelos modelos, e \texttt{logs\_execucao}
+          registra eventos de treinamento, importação e erros para
+          rastreabilidade (RNF09).
+\end{itemize}
+
+\begin{figure}[p]
     \centering
-    \includegraphics[width=1.10\textwidth]{Imagens/diagramas/TCC-DER.png}
+    \includegraphics[width=0.82\textheight,angle=90]{Imagens/diagramas/TCC-DER.png}
     \caption{Diagrama de Entidade-Relacionamento — estrutura de tabelas.}
     \label{fig:Entidade-Relacionamento}
 \end{figure}
@@ -882,54 +964,64 @@ O sistema é organizado em módulos com responsabilidades bem definidas,
 descritos a seguir.
 
 \paragraph{Módulo de Autenticação e Controle de Acesso:}
-Responsável pelo gerenciamento de sessões e autenticação de usuários via JWT. Controla o acesso às funcionalidades do sistema de acordo com o perfil do usuário autenticado (Administrador ou Usuário), garantindo que apenas operações permitidas sejam executadas por cada perfil. Toda autenticação é realizada no contexto da empresa vinculada ao usuário, assegurando o isolamento de dados entre as organizações cadastradas na plataforma.
+Responsável pela autenticação de usuários via JWT e pelos fluxos de definição e recuperação de senha por e-mail. Controla o acesso às funcionalidades de acordo com o perfil do usuário autenticado (Super Admin, Administrador ou Usuário), garantindo que cada perfil execute apenas as operações permitidas. Toda autenticação é realizada no contexto da empresa vinculada ao usuário, assegurando o isolamento de dados entre as organizações. Se o usuário ou o seu hospital forem desativados, a sessão deixa de valer na requisição seguinte, sem esperar a expiração do token.
 
 \paragraph{Módulo de Importação de Dados:}
 Gerencia a entrada de dados históricos de consumo hospitalar na plataforma,
-suportando upload manual de arquivos CSV e Excel, bem como integração via
-API com periodicidade de carga configurável. Registra um histórico de todas
-as importações realizadas.
+pelo upload de arquivos CSV e Excel, nos modos incremental e completo, e pela
+API de integração, na qual o sistema do hospital envia os registros
+autenticado por uma chave. As importações são processadas em segundo plano,
+e o usuário acompanha o andamento pelo histórico de importações.
 
 \paragraph{Módulo de Validação e Tratamento de Dados:}
-Executa o pipeline de qualidade sobre os dados recebidos, realizando
-verificações de campos obrigatórios, tratamento de valores nulos, remoção
-de duplicidades, validação de formatos de data e tipos de dados, além da
-agregação temporal necessária para análise e predição.
+Executa o pipeline de qualidade sobre os dados recebidos, realizando a
+verificação das colunas obrigatórias, o descarte de linhas com campos
+vazios, a remoção de duplicidades e a validação de datas, quantidades e
+valores. Em seguida, agrega o consumo por item, mês e setor e recalcula a
+classificação ABC, deixando os dados prontos para análise e predição.
 
 \paragraph{Módulo de Treinamento e Predição:}
 Núcleo analítico do sistema. Responsável pela execução do pipeline de
-Machine Learning, contemplando a seleção e preparação de variáveis,
-engenharia de atributos, separação de dados em treino e teste, treinamento
-dos modelos (LightGBM, Skforecast e Statsmodels), avaliação por métricas (RMSE,
-MAE e MAPE) e geração das previsões de consumo futuro.
+Machine Learning, que compreende a montagem da série mensal de cada item, a
+verificação do histórico mínimo, a avaliação de cinco algoritmos por validação
+\textit{walk-forward} (LightGBM e Statsmodels), a seleção do melhor algoritmo
+para cada item pelas métricas (MAE, RMSE e MAPE), o registro do modelo treinado
+e a geração das previsões dos próximos três meses.
 
 \paragraph{Módulo de Visualização — Dashboard:}
-Apresenta ao usuário os principais indicadores do sistema por meio de KPIs,
-gráficos de consumo mensal, consumo por local de estoque, classificação ABC
-dos itens e previsões de demanda. Consome os dados processados e as
-previsões geradas pelo módulo de predição.
+Apresenta ao usuário os principais indicadores do sistema, que são o valor
+e a quantidade consumidos no período, a variação em relação ao período
+anterior e a previsão do próximo mês, além dos gráficos de consumo mensal,
+de consumo por setor e da classificação ABC. Os filtros permitem escolher o
+período, o setor e o material, inclusive pela hierarquia de grupo, subgrupo
+e classe. Consome os dados processados e as previsões geradas pelo módulo
+de predição. A API também oferece o ranking dos itens de maior consumo, a
+matriz ABC-XYZ e a cobertura da previsão, ainda não exibidos nas telas.
 
 \paragraph{Módulo de Exportação de Relatórios:}
-Permite a geração e exportação de relatórios consolidados nos formatos PDF
-e Excel (.xlsx), disponível para todos os perfis de usuário.
+Gera os relatórios de previsões e de consumo nos formatos PDF e Excel
+(.xlsx), disponíveis para todos os perfis de usuário. O PDF traz um resumo
+para leitura, e o Excel traz a lista completa e abas com o detalhe mensal.
 
 \paragraph{Módulo de Gestão de Usuários:}
-Permite ao Administrador cadastrar, editar e inativar usuários vinculados à sua empresa. Cada usuário recebe um perfil de acesso (Administrador ou Usuário) que determina as operações disponíveis no sistema. O isolamento entre empresas é garantido de forma que nenhum usuário consiga visualizar ou interagir com dados de outra organização.
+Permite ao Administrador cadastrar, editar e inativar usuários vinculados à sua empresa. Cada usuário recebe um perfil de acesso (Administrador ou Usuário) que determina as operações disponíveis no sistema. Para que o hospital nunca fique sem administração, o Administrador não pode inativar a si mesmo, e o último Administrador ativo não pode ser inativado nem rebaixado a Usuário. O isolamento entre empresas é garantido de forma que nenhum usuário consiga visualizar ou interagir com dados de outra organização.
 
 \paragraph{Módulo de Gestão de Empresas (Super Admin):}
-Componente exclusivo da conta de superadministrador da plataforma. Permite visualizar, ativar e inativar as empresas cadastradas, além de analisar e aprovar ou reprovar solicitações de acesso enviadas por novos hospitais interessados na plataforma. O acesso a este módulo é restrito ao superadministrador, cujas credenciais são configuradas por variáveis de ambiente no servidor, sem exposição na interface pública da aplicação.
+Componente exclusivo da conta Super Admin da plataforma. Permite visualizar, ativar e inativar as empresas cadastradas, além de analisar e aprovar ou reprovar solicitações de acesso enviadas por novos hospitais interessados na plataforma. O acesso a este módulo é restrito ao Super Admin, cujas credenciais são configuradas por variáveis de ambiente no servidor, sem exposição na interface pública da aplicação.
 
 \paragraph{API REST:}
 Camada de comunicação entre o front-end e o back-end, implementada com
-FastAPI. Expõe os endpoints necessários para autenticação, importação de
-dados, consulta de previsões e exportação de relatórios, com documentação
-gerada automaticamente.
+FastAPI. Expõe os endpoints de autenticação, gestão de usuários e empresas,
+importação de dados, consultas, dashboard, previsões e exportação de
+relatórios, além dos endpoints de integração usados pelo sistema do
+hospital. A documentação é gerada automaticamente no padrão OpenAPI.
 
 \paragraph{Camada de Persistência:}
 Responsável pelo armazenamento dos dados históricos, resultados de
-previsões, logs de importação e informações de usuários. Implementada com
-PostgreSQL como banco de dados relacional e SQLAlchemy como ORM para
-comunicação com a aplicação Python.
+previsões, logs de execução e informações de usuários. Implementada com
+PostgreSQL como banco de dados relacional, SQLAlchemy como ORM para
+comunicação com a aplicação Python e Alembic para versionar as alterações
+na estrutura do banco.
 
 \subsection{Stack Tecnológica}
 
@@ -938,168 +1030,226 @@ comunicação com a aplicação Python.
     \item \textbf{Node.js:} Ambiente de execução JavaScript utilizado no front-end, escolhido pela ampla adoção e suporte a ferramentas modernas de desenvolvimento web.
     \item \textbf{React:} Biblioteca utilizada para construção da interface do usuário, permitindo o desenvolvimento de interfaces dinâmicas e reutilizáveis.
     \item \textbf{Next.js:} Framework baseado em React utilizado para estruturar a aplicação, oferecendo melhor organização, roteamento e otimização de performance.
+    \item \textbf{TypeScript:} Linguagem utilizada em todo o front-end, que adiciona tipagem estática ao JavaScript e reduz erros na comunicação com a API.
+    \item \textbf{Tailwind CSS:} Framework de estilos utilizado para construir a interface com classes utilitárias e manter a identidade visual consistente entre as telas.
 \end{itemize}
 
 \noindent{\textbf{Back-end}}
 \begin{itemize}
     \item \textbf{FastAPI:} Framework web utilizado para construção da API do sistema, escolhido pela alta performance, suporte à tipagem com Python moderno e geração automática de documentação.
+    \item \textbf{Uvicorn:} Servidor ASGI que executa a aplicação FastAPI.
+    \item \textbf{Pydantic:} Biblioteca de validação utilizada para definir e validar os dados de entrada e saída da API e as configurações do sistema.
+    \item \textbf{bcrypt e python-jose:} Bibliotecas utilizadas, respectivamente, para o \textit{hash} das senhas e para a emissão e validação dos tokens JWT.
+    \item \textbf{ReportLab e openpyxl:} Bibliotecas utilizadas para gerar os relatórios em PDF e em Excel.
 \end{itemize}
 
 \noindent{\textbf{Dados/ML}}
 \begin{itemize}
     \item \textbf{Pandas:} Biblioteca utilizada para manipulação e análise de dados tabulares, permitindo o tratamento e organização dos dados históricos de consumo.
     \item \textbf{NumPy:} Utilizado como base para operações numéricas, incluindo o cálculo das métricas de avaliação dos modelos (RMSE, MAE e MAPE).
-    \item \textbf{Statsmodels:} Utilizada para aplicação de modelos de séries temporais, como SARIMA e Holt-Winters, voltados à previsão de consumo.
-    \item \textbf{LightGBM:} Biblioteca de Gradient Boosting com suporte a treinamento acelerado por GPU, utilizada como principal motor de Machine Learning do projeto. Suporta nativamente variáveis categóricas (classificação ABC, local de estoque) e também permite treinar modelos no modo Random Forest.
-    \item \textbf{Skforecast:} Framework que automatiza a geração de atributos de defasagem (lags) e janelas móveis, a previsão multi-step recursiva e a validação walk-forward sobre os modelos de Machine Learning.
+    \item \textbf{Statsmodels:} Utilizada para os modelos estatísticos de séries temporais ARIMA (classe \texttt{SARIMAX}) e Holt-Winters (classe \texttt{ExponentialSmoothing}).
+    \item \textbf{LightGBM:} Biblioteca de árvores de decisão utilizada para os modelos de Machine Learning, nos modos Random Forest e Gradient Boosting. O treinamento é executado em CPU, limitado a um núcleo. Como as séries mensais são curtas, a coordenação entre várias threads custa mais do que o ganho de paralelismo, e o uso de um único núcleo evita disputar o processador com a API no servidor.
 \end{itemize}
+
+\noindent{A validação \textit{walk-forward}, a previsão multi-step recursiva e a seleção do melhor modelo por item foram implementadas no próprio projeto (módulo \texttt{services/ml}), sem frameworks de orquestração de previsão. Essa decisão deu controle sobre o horizonte avaliado e sobre o tratamento de séries curtas e com meses sem consumo, comuns nos dados hospitalares.}
 
 \noindent{\textbf{Banco}}
 \begin{itemize}
     \item \textbf{PostgreSQL:} Sistema de banco de dados relacional utilizado para armazenamento dos dados históricos e resultados das previsões.
     \item \textbf{SQLAlchemy:} Ferramenta ORM utilizada para facilitar a comunicação entre a aplicação em Python e o banco de dados.
+    \item \textbf{Alembic:} Ferramenta de migrações utilizada para versionar as alterações na estrutura do banco de dados.
 \end{itemize}
 
-\noindent{\textbf{API Externa}}
+\noindent{\textbf{Dados de Feriados}}
 \begin{itemize}
-    \item \textbf{feriados.dev:} API que fornece informações sobre feriados brasileiros, utilizada para incorporar impactos de datas comemorativas nas previsões de consumo. Disponiel em https://feriados.dev/
+    \item \textbf{feriados.dev:} API de feriados brasileiros (\url{https://feriados.dev/}) utilizada na fase inicial do projeto para popular a tabela \texttt{feriados}. A integração automática foi removida e os dados permanecem no banco, carregados por script. Nesta versão os feriados não são utilizados pelos modelos (ver Seção~\ref{sec:engenharia-atributos}).
+\end{itemize}
+
+\noindent{\textbf{Infraestrutura e DevOps}}
+\begin{itemize}
+    \item \textbf{Docker e Docker Compose:} Empacotam cada componente em um container e padronizam a execução nos ambientes de desenvolvimento e de produção.
+    \item \textbf{Amazon EC2 e Amazon CloudWatch:} Servidor de produção e serviço de logs, métricas e alarmes.
+    \item \textbf{Cloudflare e Caddy:} A Cloudflare fornece o DNS, o HTTPS e o túnel até o servidor, e o Caddy atua como proxy reverso interno.
+    \item \textbf{GitHub Actions e GitHub Container Registry:} Executam a integração e a entrega contínuas e armazenam as imagens Docker publicadas.
+    \item \textbf{SonarQube Cloud:} Plataforma de análise estática de qualidade e segurança do código.
+\end{itemize}
+
+\noindent{\textbf{Testes}}
+\begin{itemize}
+    \item \textbf{pytest:} Framework de testes do back-end, com medição de cobertura pelo pytest-cov.
+    \item \textbf{Vitest e Testing Library:} Ferramentas de testes do front-end, utilizadas para testar funções, componentes e páginas.
 \end{itemize}
 
 \subsection{Modelos Preditivos Utilizados}
 
 \subsubsection{Critérios de Seleção}
 
-A escolha dos modelos considerou as características do problema:
-séries temporais de consumo hospitalar com possível presença de
-sazonalidade, tendência e outliers decorrentes de eventos pontuais
-(surtos, campanhas de vacinação, etc.). Os critérios utilizados foram:
+A escolha dos modelos considerou as características do problema, que
+envolve séries temporais de consumo hospitalar com possível presença de
+sazonalidade, tendência, meses sem consumo e outliers decorrentes de
+eventos pontuais, como surtos e campanhas de vacinação. Os critérios
+utilizados estão descritos a seguir.
 
 \begin{itemize}
     \item \textbf{Adequação ao tipo de dado:} capacidade de lidar com
-          séries temporais irregulares e com diferentes volumes de histórico por
-          item;
+          séries curtas, com meses sem consumo e com diferentes volumes de
+          histórico por item.
     \item \textbf{Interpretabilidade:} modelos cujos resultados possam ser
-          compreendidos por gestores sem formação técnica em ciência de dados;
+          compreendidos por gestores sem formação técnica em ciência de dados.
     \item \textbf{Compatibilidade com a stack definida:} modelos disponíveis
-          nas bibliotecas LightGBM, Skforecast e Statsmodels, já previstas na arquitetura;
+          nas bibliotecas LightGBM e Statsmodels.
     \item \textbf{Diversidade de abordagem:} combinar modelos estatísticos
           clássicos de séries temporais com modelos de Machine Learning, permitindo
           comparação entre paradigmas.
 \end{itemize}
 
+\subsubsection{Preparação das Séries}
+
+Antes do treinamento, o consumo tratado de cada item é agregado em uma
+série mensal de quantidades, somando todos os setores. A série é
+contínua, ou seja, os meses sem consumo entram com valor zero, pois a ausência de
+consumo é uma informação relevante da demanda e não um dado faltante.
+Todas as séries são estendidas até um mês de referência comum, o último
+mês com dados da empresa, de modo que todos os itens projetem a mesma
+janela futura e que um item que deixou de ser consumido tenha previsão
+tendendo a zero.
+
+\noindent{Somente itens com no mínimo 3 meses de histórico são previstos
+    (RN06). Os demais são omitidos do treinamento, e a lista desses itens,
+    com o motivo de cada um, fica disponível na API (FA03).}
+
 \subsubsection{Modelos Candidatos}
 
-\begin{longtable}{p{0.22\textwidth} p{0.22\textwidth} p{0.45\textwidth}}
+São avaliados cinco algoritmos. Como cada um exige um volume diferente de
+histórico, um algoritmo só participa da comparação de um item quando a
+série desse item atinge o histórico mínimo indicado na tabela.
+
+\begin{longtable}{>{\RaggedRight\arraybackslash}p{0.20\textwidth} >{\RaggedRight\arraybackslash}p{0.13\textwidth} >{\RaggedRight\arraybackslash}p{0.57\textwidth}}
     \toprule
-    \textbf{Modelo}                                       & \textbf{Categoria} & \textbf{Descrição e Justificativa} \\
+    \textbf{Modelo}                                       & \textbf{Histórico mínimo} & \textbf{Descrição e Justificativa} \\
     \midrule
     \endfirsthead
     \toprule
-    \textbf{Modelo}                                       & \textbf{Categoria} & \textbf{Descrição e Justificativa} \\
+    \textbf{Modelo}                                       & \textbf{Histórico mínimo} & \textbf{Descrição e Justificativa} \\
     \midrule
     \endhead
 
     Média Móvel Simples (SMA)                             &
-    Baseline                                              &
-    Calcula a média aritmética das últimas $n$ observações como previsão para
-    o período seguinte. Utilizado exclusivamente como \textit{baseline} de
-    referência: qualquer modelo candidato deve superar esse resultado para ser
-    considerado.                                                                                                    \\
+    3 meses                                               &
+    Média dos últimos 3 meses, repetida para todo o horizonte. É o
+    \textit{baseline} de referência e a única opção para itens com
+    histórico curto, garantindo previsão para todo item elegível.                                                          \\
     \midrule
 
-    SARIMA \newline (Seasonal ARIMA)                      &
-    Séries Temporais Clássico                             &
-    Extensão do ARIMA com componente sazonal explícito $(p,d,q)(P,D,Q)_s$.
-    Indicado para séries com tendência e sazonalidade periódica, como o consumo
-    de determinados medicamentos com padrão mensal ou sazonal.
-    Implementado via \texttt{statsmodels.tsa.statespace.SARIMAX}.                                                   \\
+    ARIMA                                                 &
+    24 meses                                              &
+    Modelo autorregressivo integrado de médias móveis, de ordem $(1,1,1)$,
+    que captura tendência e dependência entre meses consecutivos.
+    Implementado com a classe \texttt{SARIMAX} do Statsmodels, sem
+    componente sazonal. A sazonalidade anual é tratada pelo Holt-Winters.                                                  \\
     \midrule
 
     Holt-Winters \newline (Suavização Exponencial Tripla) &
-    Séries Temporais Clássico                             &
-    Modelo aditivo ou multiplicativo que decompõe a série em nível, tendência
-    e sazonalidade, atribuindo pesos exponencialmente decrescentes às
-    observações mais antigas. Robusto para séries curtas e com sazonalidade
-    estável. Implementado via \texttt{statsmodels.tsa.holtwinters.ExponentialSmoothing}.                            \\
+    24 meses                                              &
+    Modelo aditivo que decompõe a série em nível, tendência e sazonalidade
+    de 12 meses, atribuindo pesos exponencialmente decrescentes às
+    observações mais antigas. Exige dois ciclos anuais completos para
+    estimar a sazonalidade. Implementado com a classe
+    \texttt{ExponentialSmoothing} do Statsmodels.                                                                          \\
     \midrule
 
     Random Forest \newline (modo LightGBM)                &
-    Machine Learning                                      &
-    Ensemble de árvores de decisão do LightGBM, com aceleração por GPU,
-    sobre variáveis derivadas da série temporal (lags, médias móveis,
-    indicadores de mês, semana e dia da semana). Captura relações não
-    lineares, é robusto a outliers e permite avaliar a importância de
-    cada atributo, apoiando a interpretabilidade exigida pelo RNF03.
-    Implementado via \texttt{lightgbm.LGBMRegressor}.                                                               \\
+    13 meses                                              &
+    Conjunto de 50 árvores de decisão independentes (\textit{bagging} com
+    80\% das amostras), treinado sobre o consumo dos 3 meses anteriores
+    para prever o mês seguinte. Captura relações não lineares e é robusto a
+    outliers. Implementado via \texttt{lightgbm.LGBMRegressor}
+    (\texttt{boosting\_type="rf"}).                                                                                        \\
     \midrule
 
     Gradient Boosting \newline (LightGBM)                 &
-    Machine Learning                                      &
-    Método de boosting baseado em árvores de decisão sequenciais que minimiza
-    o erro residual a cada iteração, com suporte nativo a variáveis
-    categóricas e treinamento acelerado por GPU. Apresenta excelente
-    desempenho em dados tabulares com engenharia de atributos temporal e
-    é amplamente utilizado em competições de previsão de demanda em nível
-    de item (ex.: M5), com potencial de maior acurácia em conjuntos de
-    dados maiores e com maior heterogeneidade entre itens.
-    Implementado via \texttt{lightgbm.LGBMRegressor}.                                                               \\
+    13 meses                                              &
+    Sequência de 50 árvores em que cada uma corrige o erro residual das
+    anteriores, sobre os mesmos atributos do Random Forest. Tende a maior
+    acurácia em séries mais longas e heterogêneas, sendo amplamente
+    utilizado em previsão de demanda por item, como na competição M5.
+    Implementado via \texttt{lightgbm.LGBMRegressor}
+    (\texttt{boosting\_type="gbdt"}).                                                                                      \\
 
     \bottomrule
 \end{longtable}
 
+\noindent{Os modelos estatísticos e as árvores retornam à média da série
+    quando não conseguem ser ajustados, por exemplo, por falha numérica no
+    ajuste ou por haver menos de dois exemplos de treino, evitando que um item
+    problemático interrompa o treinamento da empresa.}
+
 \subsubsection{Estratégia de Avaliação}
 
-Todos os modelos serão avaliados sob a mesma estratégia de validação
+Todos os modelos são avaliados sob a mesma estratégia de validação
 temporal (\textit{walk-forward validation}), na qual o conjunto de treino
 é expandido progressivamente e as previsões são realizadas sempre sobre
 dados futuros não vistos pelo modelo. Essa abordagem evita o vazamento
 de informação temporal (\textit{data leakage}), que ocorreria com uma
 divisão aleatória dos dados.
 
+\noindent{A validação usa 3 dobras de 3 meses. Os últimos 9 meses da
+    série são separados em três blocos consecutivos, e em cada dobra o modelo é
+    treinado com todo o histórico anterior ao bloco e prevê os 3 meses do
+    bloco. O horizonte avaliado é, portanto, o mesmo horizonte de 3 meses
+    exibido ao usuário. Séries mais curtas reduzem o número de dobras
+    automaticamente.}
+
+\noindent{As métricas MAE, RMSE e MAPE (Seção~1.5) são calculadas com
+    NumPy sobre todos os meses de teste. No MAPE, os meses com consumo real
+    igual a zero são desconsiderados, pois a divisão por zero tornaria a
+    métrica indefinida.}
+
 \vspace{0.3cm}
-\noindent As métricas utilizadas para comparação serão MAPE, MAE e RMSE,
-calculadas via NumPy/Pandas (ou pelas funções de métrica nativas do
-Skforecast), conforme definido nos KPIs do projeto (Seção~1.5). O modelo
-com menor MAPE médio sobre os itens de maior criticidade (Classe A da
-curva ABC)
-será adotado como modelo principal em produção. Os demais permanecerão
-disponíveis no pipeline para seleção automática por item, caso um modelo
-alternativo apresente desempenho superior para determinado grupo de
-insumos.
+\noindent\textbf{Seleção do modelo por item}
+
+\noindent{Em vez de adotar um único modelo para toda a empresa, o sistema
+    escolhe o melhor algoritmo para \textbf{cada item}. Entre os algoritmos
+    elegíveis para o histórico do item, vence o de menor MAE na validação.
+    Itens com padrões de consumo diferentes, como estáveis, sazonais ou
+    intermitentes, recebem algoritmos diferentes. O MAE foi adotado como
+    critério por ser expresso na própria unidade de consumo e por permanecer
+    definido nos meses sem consumo, nos quais o MAPE deixa de valer.}
+
+\noindent{Cada treinamento gera um registro de modelo com o algoritmo e
+    as métricas de cada item, as métricas resumidas da empresa (mediana e
+    média entre os itens) e os valores previstos na validação, que permitem à
+    tela de Previsões comparar o previsto com o consumo realizado. O modelo
+    anterior é desativado, mas permanece registrado e pode ser reativado,
+    atendendo ao versionamento exigido pelo RF11.}
+
+\subsubsection{Geração das Previsões}
+
+Com o algoritmo de cada item definido, o modelo é ajustado novamente sobre
+toda a série do item e projeta os 3 meses seguintes ao mês de referência
+de forma recursiva, ou seja, a previsão de um mês é usada como entrada para o mês
+seguinte. Valores negativos são substituídos por zero, e cada previsão
+recebe uma faixa de mínimo e máximo de $\pm 20\%$, uma heurística simples
+para comunicar a incerteza ao gestor. As previsões anteriores da empresa
+são substituídas a cada geração.
 
 \subsubsection{Engenharia de Atributos}
+\label{sec:engenharia-atributos}
 
-Para os modelos de Machine Learning (Random Forest e Gradient Boosting),
-serão construídas as seguintes variáveis derivadas a partir da série
-histórica de consumo:
+Os modelos de Machine Learning (Random Forest e Gradient Boosting)
+utilizam como atributos o consumo dos 3 meses anteriores ($t-1$, $t-2$ e
+$t-3$), obtidos por uma janela deslizante sobre a série mensal do item.
 
-\begin{itemize}
-    \item \textbf{Lags temporais:} consumo dos períodos anteriores
-          ($t-1$, $t-2$, $t-3$, $t-6$, $t-12$);
-    \item \textbf{Médias móveis:} médias de 3, 6 e 12 períodos anteriores;
-    \item \textbf{Indicadores calendário:} mês do ano, trimestre,
-          indicador de fim de ano e indicador de mês de alta sazonalidade;
-    \item \textbf{Indicador de feriado:} flag booleana indicando se a
-          data de referência corresponde a um feriado nacional, estadual
-          ou municipal, obtida por meio da API externa
-          \textit{feriados.dev};
-    \item \textbf{Classificação ABC do item:} variável categórica
-          indicando a criticidade do insumo;
-    \item \textbf{Estoque local:} setor ou local de estoque ao qual o
-          item pertence, quando disponível nos dados históricos.
-\end{itemize}
-
-\noindent{A integração com a API \textit{feriados.dev} é realizada pelo
-    Serviço de ML durante a etapa de engenharia de atributos, consultando os
-    feriados do período correspondente ao histórico de consumo e mapeando-os
-    para a granularidade temporal utilizada pelo modelo (diária, semanal ou
-    mensal).}
-
-\noindent{A geração dos atributos de defasagem (lags) e médias móveis,
-    bem como a previsão multi-step recursiva, são automatizadas por meio da
-    biblioteca \textit{Skforecast}, que integra modelos como o LightGBM ao
-    processo de validação walk-forward, seguindo a interface padrão de
-    treinamento e predição (\texttt{fit}/\texttt{predict}).}
+\noindent{O projeto também implementou e testou, no módulo
+    \texttt{features.py}, um conjunto ampliado de atributos, com lags de 6 e 12
+    meses, médias móveis de 3, 6 e 12 meses, indicadores de calendário (mês,
+    trimestre, fim de ano e meses de alta sazonalidade), quantidade de
+    feriados no mês, classificação ABC e setor. Esses atributos não foram
+    incorporados ao treinamento nesta versão. Os lags de 6 e 12 meses exigem
+    históricos longos, que parte dos itens não possui, e a inclusão dos demais
+    depende de uma avaliação do ganho de acurácia na validação
+    \textit{walk-forward}. Os dois casos ficam registrados como evolução
+    futura do modelo.}
 
 % -------------------------------------------------
 \section{Segurança e Privacidade}
@@ -1112,54 +1262,193 @@ quaisquer informações de saúde de pessoas físicas, o que reduz
 significativamente o escopo de exposição à Lei Geral de Proteção de Dados
 (LGPD — Lei nº 13.709/2018).
 
-\paragraph{Dados coletados}
-O sistema opera com duas categorias de dados:
+\paragraph{Dados tratados}
+O sistema opera com duas categorias de dados.
 
 \begin{itemize}
-    \item \textbf{Dados de consumo hospitalar:} código do item, descrição,
-          data, quantidade de consumo e local de estoque. Trata-se de dados
-          operacionais e institucionais, sem vínculo com pessoas físicas
-          identificadas ou identificáveis.
+    \item \textbf{Dados de consumo hospitalar.} Código e descrição do item,
+          data, quantidade, valor, setor e a classificação do material.
+          Trata-se de dados operacionais e institucionais, sem vínculo com
+          pessoas físicas identificadas ou identificáveis.
 
-    \item \textbf{Dados dos usuários do sistema:} nome, e-mail e perfil de
-          acesso dos usuários cadastrados (Administrador e Usuário). Estes
-          constituem dados pessoais nos termos da LGPD e estão sujeitos às
-          obrigações da lei.
+    \item \textbf{Dados pessoais.} Nome, e-mail e perfil de acesso dos
+          usuários cadastrados e, no cadastro do hospital e nas solicitações
+          de acesso, o nome e o e-mail do responsável. Esses dados são
+          necessários para o acesso ao sistema e para o contato com o
+          hospital e estão sujeitos às obrigações da LGPD.
 \end{itemize}
 
-\paragraph{Armazenamento e segurança}
-Os dados são armazenados em banco de dados relacional (PostgreSQL), com
-acesso restrito a usuários autenticados. As senhas dos usuários são
-armazenadas de forma criptografada, e a comunicação entre cliente e
-servidor é realizada exclusivamente via HTTPS, conforme definido no RNF11.
+\noindent{Os dados ficam em um servidor da Amazon Web Services na região de
+    Ohio, nos Estados Unidos. A transferência internacional envolve apenas os
+    dados pessoais listados acima, pois o sistema não trata dados de pacientes.}
+
+\paragraph{Logs sem dados pessoais}
+Os logs da aplicação são enviados ao Amazon CloudWatch e, por isso, não
+registram dados pessoais. O contexto de cada log contém apenas
+identificadores numéricos do usuário, da empresa e da requisição. O log de
+acesso registra a rota sem os parâmetros da URL e sem o corpo da
+requisição, e o log padrão do servidor da API fica desligado, pois
+gravaria a URL completa, inclusive os tokens dos links enviados por e-mail.
+Em produção, as mensagens de erro do banco de dados omitem os valores das
+consultas, e os logs do proxy reverso, que contêm endereços IP, ficam
+apenas no servidor.
+
+\paragraph{Retenção e eliminação}
+A inativação de um usuário ou de um hospital bloqueia o acesso
+imediatamente, mas mantém os dados, pois o histórico de consumo é a base
+dos modelos e permite reativar o hospital sem perda de informação. Os
+\textit{backups} diários do banco são mantidos por 7 dias. A eliminação ou
+anonimização definitiva dos dados pessoais ao término do uso da plataforma
+não foi implementada nesta versão e fica registrada como evolução futura.
 
 \paragraph{Direitos dos titulares}
-Em conformidade com a LGPD, os usuários cadastrados no sistema podem
-solicitar ao Administrador:
+O próprio usuário consulta e corrige o seu nome e o seu e-mail na tela de
+Configurações, e a troca de e-mail exige a confirmação da senha atual. As
+demais solicitações, como a inativação do cadastro, são feitas ao
+Administrador do hospital. A exclusão definitiva dos dados pessoais
+depende da evolução descrita no parágrafo anterior.
+
+\subsection{Segurança da Aplicação}
+
+\paragraph{Autenticação e controle de acesso}
+As senhas são armazenadas apenas como \textit{hash} bcrypt. Após o login,
+o usuário recebe um token JWT assinado, válido por 60 minutos. Os links de
+definição e de recuperação de senha usam tokens próprios, de uso
+específico, que não são aceitos como sessão. A recuperação de senha
+responde sempre com a mesma mensagem, para não revelar se um e-mail está
+cadastrado. Cada requisição é autorizada pelo perfil do usuário, e todas
+as consultas filtram os dados pela empresa do usuário autenticado (RN08).
+A chave da API de integração é armazenada somente como \textit{hash}
+SHA-256 (RN13).
+
+\paragraph{Proteção da comunicação e da infraestrutura}
+A comunicação usa HTTPS, com o certificado gerenciado pela Cloudflare
+(RNF11), e o servidor não publica nenhuma porta da aplicação à internet,
+pois o tráfego entra apenas pelo túnel da Cloudflare. O proxy reverso
+aplica cabeçalhos de segurança que obrigam o uso de HTTPS (HSTS), impedem
+que as páginas sejam exibidas dentro de outros sites e evitam a
+interpretação incorreta do tipo de conteúdo. Em produção, a API aceita
+chamadas de navegador apenas a partir do endereço do front-end (CORS). O
+tamanho dos arquivos enviados é limitado no proxy e na API, e o formulário
+público de solicitação de acesso aceita no máximo cinco envios por minuto
+por endereço IP. As senhas do banco, a chave de assinatura dos tokens e as
+demais credenciais ficam em variáveis de ambiente no servidor, fora do
+repositório de código.
+
+% -------------------------------------------------
+\section{Implantação e Operação}
+
+\subsection{Infraestrutura de Produção}
+
+O sistema está implantado em uma instância Amazon EC2 do tipo
+\texttt{t3.small} (2 vCPUs e 2 GB de memória, com 2 GB de \textit{swap}),
+com Ubuntu Server 24.04, na região de Ohio. Todos os componentes executam
+como containers Docker, orquestrados pelo Docker Compose. São eles o banco
+PostgreSQL 16, a API FastAPI, o front-end Next.js, o proxy reverso Caddy e o
+conector do Cloudflare Tunnel.
+
+\noindent{O acesso público usa um domínio próprio, registrado no
+    Registro.br e gerenciado pela Cloudflare, com um endereço para o front-end
+    e outro para a API. A Cloudflare recebe as requisições em HTTPS e as
+    entrega pelo túnel ao Caddy, que as direciona ao container correspondente.
+    Com isso, a instância não precisa de nenhuma porta de entrada aberta para a
+    aplicação, o que atende ao RNF11 e reduz a superfície de ataque. Essa
+    infraestrutura mantém o sistema disponível durante o período acadêmico e
+    de testes (RNF06).}
+
+\subsection{Integração e Entrega Contínuas}
+
+O código é versionado no GitHub com o fluxo Git Flow. As funcionalidades
+são desenvolvidas em ramificações próprias, integradas à ramificação
+\texttt{dev} por \textit{pull request} e, depois de validadas, levadas à
+\texttt{main}, que corresponde à produção.
+
+\noindent{Cada \textit{pull request} e cada atualização da \texttt{dev} e da
+    \texttt{main} executam o fluxo de integração contínua no GitHub Actions,
+    composto pelas etapas a seguir.}
+
 \begin{itemize}
-    \item acesso aos seus dados pessoais armazenados;
-    \item correção de dados incompletos ou desatualizados;
-    \item exclusão de seus dados, mediante inativação ou remoção do
-          cadastro pelo Administrador.
+    \item Testes do back-end com medição de cobertura.
+    \item Lint, checagem de tipos, testes com cobertura e \textit{build} do
+          front-end.
+    \item Aplicação de todas as migrações do banco em um PostgreSQL real,
+          verificação de que os modelos correspondem às migrações e teste de
+          desfazer e reaplicar.
+    \item Análise estática no SonarQube Cloud.
 \end{itemize}
+
+\noindent{A cada \textit{merge} na \texttt{main}, o fluxo de entrega
+    contínua repete a integração contínua e, se ela passar, publica as imagens
+    Docker da API e do front-end no GitHub Container Registry, com a marcação
+    \texttt{latest} e a identificação do \textit{commit}. No servidor, um
+    script agendado a cada 5 minutos verifica se há imagens novas. Quando há,
+    ele faz o \textit{backup} do banco, troca os containers e aguarda que todos
+    fiquem saudáveis. Se algum container não ficar saudável, o script volta
+    automaticamente para as imagens anteriores e marca a versão nova como
+    rejeitada. Nesse modelo, o servidor busca as atualizações, e o GitHub não
+    precisa de acesso à instância nem de credenciais da AWS.}
+
+\subsection{Monitoramento e Backup}
+
+Os logs de todos os containers, exceto os do proxy reverso, são enviados
+ao Amazon CloudWatch. A API registra os seus logs em formato JSON, com um
+identificador por requisição que permite rastrear cada operação (RNF09). Um agente do CloudWatch coleta
+o uso de memória, de \textit{swap} e de disco da instância. Sobre esses
+dados foram configurados nove alarmes, que avisam por e-mail sobre falha da
+instância, memória ou disco acima do limite, saldo baixo de créditos de
+CPU, erros 5xx, erros da aplicação, lentidão da API, falha de
+\textit{deploy} e ausência de \textit{backup}. Como esses alarmes rodam
+dentro da AWS, um monitor externo (UptimeRobot) verifica a cada 5 minutos se
+o site e a API respondem pela internet, detectando falhas do túnel ou do
+domínio.
+
+\noindent{O banco é copiado diariamente com o \texttt{pg\_dump}, além da
+    cópia feita antes de cada \textit{deploy}, e as cópias dos últimos 7 dias
+    são mantidas no servidor.}
+
+% -------------------------------------------------
+\section{Qualidade de Software}
+
+\subsection{Testes Automatizados}
+
+O back-end possui 360 testes automatizados, escritos com pytest, que
+cobrem as rotas da API, o pipeline de importação, a classificação ABC, os
+modelos de previsão, a exportação de relatórios e as regras de acesso. A
+cobertura é de 95\% das linhas, e o fluxo de integração contínua falha se
+ela ficar abaixo de 75\%. Por padrão, os testes usam um banco SQLite em
+memória, e o fluxo de integração contínua também valida as migrações em um
+PostgreSQL real.
+
+\noindent{O front-end possui 177 testes, escritos com Vitest e Testing
+    Library, que cobrem as funções de apoio, a comunicação com a API e os
+    principais componentes e páginas. A cobertura é de 33,7\% das linhas, e o
+    mínimo exigido pela integração contínua é de 25\%.}
+
+\subsection{Análise Estática}
+
+O SonarQube Cloud analisa o código do back-end e do front-end a cada
+\textit{pull request}, recebendo os relatórios de cobertura dos dois
+projetos. A análise aponta \textit{bugs}, vulnerabilidades,
+\textit{code smells} e duplicações, e os apontamentos são tratados antes
+do \textit{merge}, contribuindo para a manutenibilidade exigida pelo RNF08.
 
 % -------------------------------------------------
 \section{Planejamento do Projeto}
 
-O planejamento foi organizado em 5 marcos, descritos abaixo com suas respectivas datas previstas.
+O planejamento foi organizado em 4 marcos, descritos abaixo com as suas datas previstas e a situação em 30/11/2026.
 
 \begin{center}
-    \begin{tabular}{p{0.10\textwidth} p{0.60\textwidth} p{0.20\textwidth}}
+    \begin{tabular}{p{0.07\textwidth} p{0.55\textwidth} p{0.14\textwidth} p{0.14\textwidth}}
         \toprule
-        \textbf{Marco} & \textbf{Descrição}                                                                                                        & \textbf{Prazo} \\
+        \textbf{Marco} & \textbf{Descrição}                                                                                                         & \textbf{Prazo} & \textbf{Situação} \\
         \midrule
-        M1             & Finalização da documentação RFC, contemplando levantamento de requisitos, arquitetura, mockups e planejamento do projeto. & 15/06/2026     \\
+        M1             & Finalização da documentação RFC, contemplando levantamento de requisitos, arquitetura, mockups e planejamento do projeto.  & 15/06/2026     & Concluído         \\
         \midrule
-        M2             & Desenvolvimento do back-end, contemplando API REST, pipeline de importação e validação de dados, e camada de persistência & 16/08/2026     \\
+        M2             & Desenvolvimento do back-end, contemplando API REST, pipeline de importação e validação de dados, e camada de persistência. & 16/08/2026     & Concluído         \\
         \midrule
-        M3             & Desenvolvimento do front-end da aplicação, incluindo todas as telas definidas nos mockups e integração com a API.         & 05/10/2026     \\
+        M3             & Desenvolvimento do front-end da aplicação, incluindo todas as telas definidas nos mockups e integração com a API.          & 05/10/2026     & Concluído         \\
         \midrule
-        M4             & Integração dos módulos, testes finais do sistema e entrega da versão completa do projeto.                                 & 30/11/2026     \\
+        M4             & Integração dos módulos, testes finais do sistema, implantação em produção e entrega da versão completa do projeto.         & 30/11/2026     & Concluído         \\
         \bottomrule
     \end{tabular}
 \end{center}
@@ -1201,30 +1490,35 @@ O planejamento foi organizado em 5 marcos, descritos abaixo com suas respectivas
 \section{Apêndices}
 
 \subsection{Protótipo de Interface}
-O protótipo de alta fidelidade do sistema foi desenvolvido na ferramenta
-Figma, contemplando todas as telas descritas na seção 4 deste documento.
-O protótipo pode ser acessado pelo link a seguir:
+Na primeira versão deste documento, as telas foram desenhadas como
+protótipo de alta fidelidade na ferramenta Figma. Nesta versão, a seção 4
+apresenta capturas do sistema implementado, e o protótipo original continua
+disponível no link a seguir.
 \begin{center}
     \url{https://www.figma.com/design/AhP2PCySRYgYfjRPKHZRTY}
 \end{center}
 
 \subsection{Diagramas e Casos de Uso}
-Os diagramas de casos de uso e o fluxo de navegação apresentados nesta
-documentação foram desenvolvidos na ferramenta draw.io. Os arquivos podem
-ser acessados pelo link a seguir:
+Os diagramas de casos de uso, de atividades e de navegação apresentados
+nesta documentação foram gerados em PlantUML, com o código-fonte na pasta
+\texttt{RFC/Diagramas} do repositório. As versões anteriores, feitas na
+ferramenta draw.io durante a primeira versão deste documento, podem ser
+acessadas pelo link a seguir.
 \begin{center}
     \url{https://app.diagrams.net/?src=about#G11MZcrJfoFZt-voZ4wql40aV1GSZYBvYj#%7B%22pageId%22%3A%225-c5bP9vLpfaQluYnJfG%22%7D}
 \end{center}
 
 \subsection{Diagramas C4 — Código-Fonte}
 Os diagramas C4 apresentados na seção 5.1 foram gerados com a linguagem
-PlantUML utilizando a biblioteca C4-PlantUML. Os códigos-fonte estão
-disponíveis no repositório do projeto e podem ser reproduzidos em qualquer
-ambiente com suporte a PlantUML.
+PlantUML utilizando a biblioteca C4-PlantUML, e o Diagrama de
+Entidade-Relacionamento da seção 5.2 foi gerado em PlantUML a partir dos
+modelos do SQLAlchemy. Os códigos-fonte estão nas pastas
+\texttt{RFC/Diagramas\_C4} e \texttt{RFC/Diagramas} do repositório e podem
+ser reproduzidos em qualquer ambiente com suporte a PlantUML.
 
 \subsection{Repositório do Projeto}
-O código-fonte do sistema será disponibilizado publicamente ao final do
-desenvolvimento no repositório a seguir:
+O código-fonte do sistema, os diagramas C4 e este documento estão no
+repositório a seguir.
 \begin{center}
     \url{https://github.com/Luizmichels/MedStock-AI}
 \end{center}
