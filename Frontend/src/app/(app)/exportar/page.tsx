@@ -214,7 +214,8 @@ export default function ExportarPage() {
               </div>
             ) : (
               <p className="rounded-[10px] bg-surface-panel px-3.5 py-2.5 text-[13px] text-ink-700">
-                Este relatório não tem filtro de período: usa as previsões diárias mais recentes de cada material.
+                Este relatório não tem filtro de período. Ele usa as previsões mensais dos próximos 3 meses geradas no
+                último treinamento.
               </p>
             )}
 
