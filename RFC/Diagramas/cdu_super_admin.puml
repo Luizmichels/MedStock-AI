@@ -5,10 +5,12 @@ title Casos de Uso — Super Admin
 
 actor "Hospital\ninteressado" as visitante
 actor "Super Admin" as superadmin
+actor "Administrador\ndo hospital" as admin
 
 rectangle "MedStock-AI" {
   usecase "Solicitar acesso" as solicitar
   usecase "Fazer login" as login
+  usecase "Recuperar senha\npor e-mail" as recuperar
   usecase "Analisar solicitações\nde acesso" as analisar
   usecase "Aprovar solicitação" as aprovar
   usecase "Reprovar solicitação" as reprovar
@@ -18,14 +20,20 @@ rectangle "MedStock-AI" {
   usecase "Alterar dados da conta" as conta
 }
 
-visitante --> solicitar
-superadmin --> login
-superadmin --> analisar
-superadmin --> hospitais
-superadmin --> conta
+' Associação ator-caso de uso: linha simples, sem seta (UML).
+visitante -- solicitar
+superadmin -- login
+superadmin -- analisar
+superadmin -- hospitais
+superadmin -- conta
+link -- admin
 
+' «extend»: a seta sai do caso opcional e aponta para o caso base.
+recuperar .> login : <<extend>>
 aprovar .> analisar : <<extend>>
 reprovar .> analisar : <<extend>>
+
+' «include»: a seta sai do caso base e aponta para o caso incluído.
 aprovar ..> cadastrar : <<include>>
 cadastrar ..> link : <<include>>
 
