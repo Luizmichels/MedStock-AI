@@ -7,6 +7,13 @@ actor "Usuário" as usuario
 actor "Administrador" as admin
 actor "Sistema Hospitalar\n(ERP)" as erp
 
+note bottom of usuario
+  O Administrador herda todos
+  os casos de uso do Usuário
+  (login, dashboard, previsões,
+  exportação e conta).
+end note
+
 rectangle "MedStock-AI" {
   usecase "Definir senha no\nprimeiro acesso" as definir
   usecase "Importar arquivo\nde consumo" as importar
@@ -19,16 +26,19 @@ rectangle "MedStock-AI" {
   usecase "Gerenciar usuários\ndo hospital" as usuarios
 }
 
-admin -|> usuario : herda os casos\nde uso do Usuário
+' Generalização: o Administrador é um Usuário com permissões a mais.
+admin -|> usuario
 
-admin --> definir
-admin --> importar
-admin --> historico
-admin --> chave
-admin --> treinar
-admin --> usuarios
-enviar <-- erp
+' Associação ator-caso de uso: linha simples, sem seta (UML).
+admin -- definir
+admin -- importar
+admin -- historico
+admin -- chave
+admin -- treinar
+admin -- usuarios
+enviar -- erp
 
+' «include»: a seta sai do caso base e aponta para o caso incluído.
 importar ..> validar : <<include>>
 enviar ..> validar : <<include>>
 treinar ..> gerar : <<include>>

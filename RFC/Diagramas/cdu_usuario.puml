@@ -16,12 +16,14 @@ rectangle "MedStock-AI" {
   usecase "Alterar dados da conta" as conta
 }
 
-usuario --> login
-usuario --> dashboard
-usuario --> previsoes
-usuario --> exportar
-usuario --> conta
+' Associação ator-caso de uso: linha simples, sem seta (UML).
+usuario -- login
+usuario -- dashboard
+usuario -- previsoes
+usuario -- exportar
+usuario -- conta
 
+' «extend»: a seta sai do caso opcional e aponta para o caso base.
 recuperar .> login : <<extend>>
 filtrar .> dashboard : <<extend>>
 comparar .> previsoes : <<extend>>

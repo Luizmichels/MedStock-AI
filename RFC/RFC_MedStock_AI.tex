@@ -21,6 +21,7 @@
 \usepackage{enumitem}
 \usepackage{setspace}
 \usepackage{ragged2e}
+\usepackage{pdflscape}
 
 \hypersetup{
     colorlinks=true,
@@ -532,7 +533,7 @@ e gerencia os hospitais da plataforma.
     \rf{RF11}{O sistema deve permitir que o Administrador retreine manualmente os modelos a partir de novos dados históricos, mantendo o registro das versões de modelo e dos resultados obtidos. A reativação de uma versão anterior é disponibilizada pela API.}
     \rf{RF12}{O sistema deve exibir uma mensagem informativa no Dashboard quando não houver dados importados, orientando o usuário a realizar a primeira importação.}
     \rf{RF13}{O sistema deve permitir que o Super Admin cadastre, edite e desative empresas (hospitais).}
-    \rf{RF14}{O sistema deve exibir na tela de login um botão de interesse, permitindo que um hospital informe o nome do responsável, o e-mail, o nome do hospital, o endereço, a cidade e a UF.}
+    \rf{RF14}{O sistema deve exibir na tela de login um botão de interesse, permitindo que um hospital informe o nome do responsável, o e-mail, o nome do hospital, o CNPJ, o endereço, a cidade e a UF. Na aprovação, o CNPJ é copiado para o cadastro do hospital, e um CNPJ já cadastrado impede a aprovação.}
     \rf{RF15}{O sistema deve permitir que o Super Admin visualize, aprove ou rejeite solicitações de acesso recebidas. A aprovação cadastra o hospital e o seu primeiro Administrador.}
     \rf{RF16}{O sistema deve garantir isolamento total dos dados entre empresas, assegurando que usuários de uma empresa não acessem dados de outra.}
 \end{longtable}
@@ -783,7 +784,7 @@ Tela exclusiva do Super Admin. Apresenta no topo quatro indicadores, com o total
 \end{figure}
 
 \paragraph{Solicitação de Acesso}
-Tela pública acessível a partir da tela de Login, destinada a instituições interessadas em utilizar a plataforma. O formulário solicita o nome do responsável pelo contato, o e-mail, o nome da instituição, o endereço, a cidade e a UF. Após o envio, a solicitação é registrada no sistema com status \textbf{Pendente} e fica disponível para análise na tela de Gestão de Hospitais do Super Admin. Para evitar abuso do formulário público, cada endereço IP pode enviar no máximo cinco solicitações por minuto.
+Tela pública acessível a partir da tela de Login, destinada a instituições interessadas em utilizar a plataforma. O formulário solicita o nome do responsável pelo contato, o e-mail, o nome da instituição, o CNPJ, o endereço, a cidade e a UF. O CNPJ é aceito com ou sem pontuação e gravado sempre no formato 00.000.000/0000-00. Após o envio, a solicitação é registrada no sistema com status \textbf{Pendente} e fica disponível para análise na tela de Gestão de Hospitais do Super Admin. Para evitar abuso do formulário público, cada endereço IP pode enviar no máximo cinco solicitações por minuto.
 
 \textit{Ações principais:} preencher dados da instituição e enviar solicitação de acesso.
 
@@ -910,22 +911,30 @@ Relatórios. Eles se apoiam em serviços transversais de segurança (JWT,
 \textit{hash} de senhas e limite de requisições), de logs estruturados e de
 envio de e-mail. O Módulo de Previsão aciona o Serviço de ML, que lê as
 séries de consumo tratado do banco de dados, avalia os algoritmos e grava o
-modelo treinado e as previsões.
+modelo treinado e as previsões. O diagrama é apresentado na
+Figura~\ref{fig:c4-componentes}, em uma página na horizontal.
 
-\begin{figure}[p]
+% Página em paisagem: o diagrama é largo e fica legível na horizontal.
+\begin{landscape}
+\begin{figure}[H]
     \centering
-    \includegraphics[width=0.82\textheight,angle=90]{Imagens/c4/C4_Componentes.png}
+    \includegraphics[width=\linewidth,height=0.82\textheight,keepaspectratio]{Imagens/c4/C4_Componentes.png}
     \caption{Diagrama de Componentes C4 — estrutura interna da API REST (FastAPI).}
     \label{fig:c4-componentes}
 \end{figure}
+\end{landscape}
 
+% Garante que a figura girada saia antes da próxima seção.
+\FloatBarrier
 \subsection{Modelo de Dados}
 
 O sistema utiliza um banco de dados relacional PostgreSQL, organizado em
 14 tabelas, cuja estrutura é versionada por migrações do Alembic. Todas as
 tabelas de dados operacionais possuem o campo \texttt{empresa\_id} para
 garantir o isolamento completo entre as empresas cadastradas na
-plataforma. As tabelas e suas finalidades são descritas a seguir.
+plataforma. As tabelas e suas finalidades são descritas a seguir, e o
+diagrama de entidade-relacionamento é apresentado na
+Figura~\ref{fig:Entidade-Relacionamento}, em uma página na horizontal.
 
 \begin{itemize}
     \item \textbf{Cadastro e acesso.} \texttt{empresas} guarda os hospitais e a
@@ -951,13 +960,18 @@ plataforma. As tabelas e suas finalidades são descritas a seguir.
           rastreabilidade (RNF09).
 \end{itemize}
 
-\begin{figure}[p]
+% Página em paisagem: o diagrama é largo e fica legível na horizontal.
+\begin{landscape}
+\begin{figure}[H]
     \centering
-    \includegraphics[width=0.82\textheight,angle=90]{Imagens/diagramas/TCC-DER.png}
+    \includegraphics[width=\linewidth,height=0.82\textheight,keepaspectratio]{Imagens/diagramas/TCC-DER.png}
     \caption{Diagrama de Entidade-Relacionamento — estrutura de tabelas.}
     \label{fig:Entidade-Relacionamento}
 \end{figure}
+\end{landscape}
 
+% Garante que a figura girada saia antes da próxima seção.
+\FloatBarrier
 \subsection{Principais Componentes}
 
 O sistema é organizado em módulos com responsabilidades bem definidas,

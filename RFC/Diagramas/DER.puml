@@ -46,6 +46,7 @@ package "Cadastro e acesso" {
     nome_responsavel : varchar(255)
     email : varchar(255)
     nome_hospital : varchar(255)
+    cnpj : varchar(18)
     endereco : varchar(255)
     cidade : varchar(255)
     uf : varchar(2)
