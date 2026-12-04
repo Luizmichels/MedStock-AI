@@ -1,88 +1,136 @@
-# MedStock AI — Backend
+# MedStock-AI
 
-API de análise preditiva de consumo de insumos hospitalares, construída com FastAPI + SQLAlchemy + PostgreSQL.
+[![CI](https://github.com/Luizmichels/MedStock-AI/actions/workflows/ci.yml/badge.svg)](https://github.com/Luizmichels/MedStock-AI/actions/workflows/ci.yml)
+
+Sistema web de **previsão de consumo de insumos hospitalares**. O hospital importa
+o histórico de consumo de materiais e medicamentos, e o sistema trata os dados,
+classifica os itens pela curva ABC e prevê o consumo dos próximos 3 meses de cada
+item com modelos estatísticos e de Machine Learning.
+
+Trabalho de Conclusão de Curso de Engenharia de Software da Católica SC, de
+André Luiz Michels da Silva, com orientação de Diogo Vinícius Winck.
+
+## Acesso rápido
+
+| O quê | Onde |
+|---|---|
+| Sistema em produção | https://app.medstock.com.br |
+| Documentação da API (Swagger) | https://api.medstock.com.br/docs |
+| Documentação completa do projeto (RFC) | [RFC/RFC_MedStock_AI.pdf](RFC/RFC_MedStock_AI.pdf) |
+| Diagramas C4, DER, casos de uso e atividades | [RFC/Diagramas_C4](RFC/Diagramas_C4) e [RFC/Diagramas](RFC/Diagramas), em PlantUML |
+
+## O que o sistema faz
+
+- **Importação de dados** por arquivo CSV ou Excel, nos modos incremental e
+  completo, ou por uma **API de integração** com chave, para o sistema do
+  hospital (ERP) enviar o consumo sozinho.
+- **Validação e tratamento** automáticos, com descarte das linhas inválidas uma a
+  uma e agregação mensal por item e setor.
+- **Dashboard** com indicadores do período, consumo mensal, consumo por setor e
+  curva ABC, com filtros por período, setor e material.
+- **Previsão de consumo** dos próximos 3 meses para cada item, com faixa de mínimo
+  e máximo e a comparação entre o que o modelo previu e o consumo realizado.
+- **Relatórios** de previsões e de consumo em PDF e Excel.
+- **Gestão de acesso** com três perfis (Super Admin, Administrador e Usuário),
+  isolamento total dos dados entre hospitais, solicitação pública de acesso e
+  definição e recuperação de senha por e-mail.
+
+## Como a previsão funciona
+
+O consumo de cada item vira uma série mensal, com os meses sem consumo
+preenchidos com zero. Cinco algoritmos são avaliados por **validação
+walk-forward** (3 dobras de 3 meses, sem vazamento temporal), e cada item recebe
+o algoritmo de **menor MAE** para ele.
+
+| Algoritmo | Biblioteca | Histórico mínimo |
+|---|---|---|
+| Média Móvel Simples (baseline) | NumPy | 3 meses |
+| Random Forest | LightGBM | 13 meses |
+| Gradient Boosting | LightGBM | 13 meses |
+| ARIMA | Statsmodels | 24 meses |
+| Holt-Winters | Statsmodels | 24 meses |
+
+Itens com menos de 3 meses de histórico não são previstos. O código está em
+[Backend/app/services/ml](Backend/app/services/ml), e a seção 5.5 do RFC explica
+cada decisão.
+
+## Arquitetura
+
+![Diagrama de containers C4](RFC/Imagens/c4/C4_Containers.png)
+
+Em produção, tudo roda em containers Docker numa instância Amazon EC2. O acesso
+chega por HTTPS à Cloudflare, que o encaminha por um túnel ao proxy Caddy, sem
+nenhuma porta de entrada aberta no servidor. A API executa o treinamento em
+segundo plano, e os logs vão para o Amazon CloudWatch.
 
 ## Stack
 
-- **FastAPI** + **Uvicorn**
-- **SQLAlchemy** (ORM) + **PostgreSQL**
-- **JWT** (`python-jose`) para autenticação
-- **bcrypt** para hash de senha
-- Pandas / NumPy / LightGBM / statsmodels / skforecast — pipeline de dados e previsão (em desenvolvimento)
-
-## Pré-requisitos
-
-- [Docker Desktop](https://www.docker.com/products/docker-desktop/) (forma recomendada de rodar o projeto)
-- Python 3.14 (só necessário se for rodar sem Docker)
-
-## Configuração (`.env`)
-
-Crie um arquivo `.env` na raiz do `Backend/` com as seguintes variáveis:
-
-| Variável | Descrição |
+| Camada | Tecnologias |
 |---|---|
-| `DATABASE_URL` | String de conexão do PostgreSQL (ex: `postgresql+psycopg://postgres:SENHA@localhost:5432/medstock`) |
-| `SECRET_KEY` | Chave usada para assinar os tokens JWT |
-| `ALGORITHM` | Algoritmo do JWT (default `HS256`) |
-| `ACCESS_TOKEN_EXPIRE_MINUTES` | Validade do token de login, em minutos (default `60`) |
-| `DEFINIR_SENHA_TOKEN_EXPIRE_MINUTES` | Validade do link de definição de senha, em minutos (default `2880` = 48h) |
-| `FRONTEND_URL` | URL base do frontend, usada para montar o link enviado por e-mail (default `http://localhost:3000`) |
-| `SUPER_ADMIN_EMAIL` | E-mail do super admin criado automaticamente no primeiro start |
-| `SUPER_ADMIN_SENHA` | Senha do super admin criado automaticamente no primeiro start |
-| `EMAIL_REMETENTE` | E-mail usado para enviar as notificações (ex: Gmail) |
-| `SENHA_EMAIL` | Senha de app do e-mail remetente (no Gmail, precisa ser uma [senha de app](https://myaccount.google.com/apppasswords), não a senha normal da conta) |
-| `SMTP_HOST` / `SMTP_PORT` | Servidor SMTP (default `smtp.gmail.com:587`) |
-| `FERIADOSAPI_KEY` | Chave da API de feriados usada no pipeline de dados |
-| `POSTGRES_PASSWORD` | Senha do usuário `postgres` — usada pelo `docker-compose.yml` para subir o container do banco (deve ser a mesma senha usada em `DATABASE_URL`) |
+| Front-end | Next.js 14, React, TypeScript, Tailwind CSS |
+| Back-end | Python, FastAPI, Pydantic, SQLAlchemy, Alembic |
+| Dados e ML | Pandas, NumPy, Statsmodels, LightGBM |
+| Banco | PostgreSQL 16 |
+| Relatórios | ReportLab (PDF) e openpyxl (Excel) |
+| Infraestrutura | Docker, Amazon EC2, Amazon CloudWatch, Cloudflare Tunnel, Caddy |
+| CI/CD e qualidade | GitHub Actions, GitHub Container Registry, SonarQube Cloud, pytest, Vitest |
 
-O `.env` nunca deve ser commitado (já está no `.gitignore`).
+## Estrutura do repositório
 
-## Rodando com Docker (recomendado)
+```
+Backend/                 API FastAPI, pipeline de dados, modelos de ML e testes
+Frontend/                Aplicação web em Next.js e testes
+RFC/                     Documentação do projeto (RFC em LaTeX e PDF) e diagramas
+deploy/                  Scripts de atualização e backup e configuração do proxy
+docker-compose.prod.yml  Composição dos containers de produção
+.github/workflows/       Integração contínua (ci.yml) e entrega contínua (cd.yml)
+```
 
-Com o Docker Desktop aberto e o `.env` configurado:
+## Rodando localmente
+
+Pré-requisitos são o Docker Desktop e o Node.js 20.
+
+**1. Back-end e banco**
 
 ```bash
+cd Backend
+cp .env.example .env     # preencha as variáveis, descritas no Backend/README.md
 docker compose up --build -d
 ```
 
-Isso sobe dois serviços:
-- **`db`**: PostgreSQL 16, com os dados persistidos em um volume nomeado (`postgres_data`).
-- **`api`**: build da aplicação FastAPI, na porta `8000`.
+A API fica em http://localhost:8000 (Swagger em http://localhost:8000/docs). No
+primeiro start, a aplicação cria as tabelas e a conta do Super Admin a partir de
+`SUPER_ADMIN_EMAIL` e `SUPER_ADMIN_SENHA`.
 
-No primeiro start, a aplicação cria automaticamente todas as tabelas e o usuário super admin (a partir de `SUPER_ADMIN_EMAIL`/`SUPER_ADMIN_SENHA`).
-
-Verifique se subiu corretamente:
-```bash
-curl http://localhost:8000/health
-# {"status":"ok"}
-```
-
-Documentação interativa (Swagger): http://localhost:8000/docs
-
-### Comandos úteis
-
-| Comando | Efeito |
-|---|---|
-| `docker compose up -d` | Sobe os serviços (sem rebuildar a imagem) |
-| `docker compose up --build -d` | Rebuilda a imagem da API e sobe os serviços — use depois de mudar `requirements.txt` ou o `Dockerfile` |
-| `docker compose logs -f api` | Acompanha os logs da API em tempo real |
-| `docker compose down` | Para os containers (mantém os dados do banco) |
-| `docker compose down -v` | Para os containers **e apaga os dados do banco** (reset completo) |
-
-> **Atenção**: como o projeto ainda não usa Alembic, o schema do banco é criado via `Base.metadata.create_all()` no startup — isso só cria tabelas que não existem, nunca altera tabelas já existentes. Se você mudar um modelo (nova coluna, etc.), é necessário resetar o banco (`docker compose down -v` seguido de `docker compose up -d`) para o schema novo ser aplicado.
-
-## Produção (AWS EC2)
-
-O deploy usa `docker-compose.prod.yml` (banco, API, frontend e proxy Caddy com
-HTTPS) e o `.env` de produção criado a partir de `deploy/env.producao.example`.
-
-## Rodando sem Docker
+**2. Front-end**
 
 ```bash
-python -m venv venv
-venv\Scripts\activate          # Windows
-pip install -r requirements.txt
-uvicorn app.main:app --reload
+cd Frontend
+cp .env.local.example .env.local
+npm install
+npm run dev
 ```
 
-Nesse caso, `DATABASE_URL` no `.env` deve apontar para um PostgreSQL acessível localmente (`localhost`, não `db`).
+O sistema fica em http://localhost:3000.
+
+Mais detalhes em [Backend/README.md](Backend/README.md) e
+[Frontend/README.md](Frontend/README.md).
+
+## Testes e qualidade
+
+```bash
+cd Backend && pytest          # 374 testes, cobertura mínima de 75% (atual de 95%)
+cd Frontend && npm test       # 181 testes com Vitest e Testing Library
+```
+
+A cada pull request, o GitHub Actions roda os testes dos dois projetos, o lint, a
+checagem de tipos e o build do front-end, valida as migrações num PostgreSQL real
+e envia a análise ao SonarQube Cloud.
+
+## Implantação
+
+A cada merge na `main`, o fluxo de entrega contínua publica as imagens da API e
+do front-end no GitHub Container Registry. No servidor, o script
+[deploy/atualizar.sh](deploy/atualizar.sh), agendado a cada 5 minutos, faz o
+backup do banco, troca os containers, confere a saúde de cada um e volta à versão
+anterior se algo falhar. O passo a passo está na seção 7 do RFC.

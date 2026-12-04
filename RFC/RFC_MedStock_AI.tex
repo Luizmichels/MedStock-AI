@@ -21,7 +21,6 @@
 \usepackage{enumitem}
 \usepackage{setspace}
 \usepackage{ragged2e}
-\usepackage{pdflscape}
 
 \hypersetup{
     colorlinks=true,
@@ -278,32 +277,32 @@ Este projeto partiu de uma ideia de implementar a previsão de consumo de insumo
 
 \begin{longtable}{>{\RaggedRight\arraybackslash}p{0.18\textwidth} >{\RaggedRight\arraybackslash}p{0.38\textwidth} >{\RaggedRight\arraybackslash}p{0.34\textwidth}}
     \toprule
-    \textbf{Solução}                                                                                                                                                                                     & \textbf{Pontos Fortes} & \textbf{Limitações} \\
+    \textbf{Solução}                                                                                                                                                                                          & \textbf{Pontos Fortes} & \textbf{Limitações} \\
     \midrule
     \endfirsthead
     \toprule
-    \textbf{Solução}                                                                                                                                                                                     & \textbf{Pontos Fortes} & \textbf{Limitações} \\
+    \textbf{Solução}                                                                                                                                                                                          & \textbf{Pontos Fortes} & \textbf{Limitações} \\
     \midrule
     \endhead
-    GTPlan                                                                                                                                                                                               &
-    Plataforma completa de gestão de suprimentos hospitalares, com planejamento colaborativo de demanda, suporte a VMI, gestão de OPME, integração com BI e marketplace de fornecedores. &
-    Solução enterprise de alto custo, que não utiliza modelos de Machine Learning para previsão de demanda e requer infraestrutura e equipe dedicada. \\
+    GTPlan                                                                                                                                                                                                    &
+    Plataforma completa de gestão de suprimentos hospitalares, com planejamento colaborativo de demanda, suporte a VMI, gestão de OPME, integração com BI e marketplace de fornecedores.                      &
+    Solução enterprise de alto custo, que não utiliza modelos de Machine Learning para previsão de demanda e requer infraestrutura e equipe dedicada.                                                                                                        \\
     \midrule
-    Bionexo                                                                                                                                                                                              &
-    Gestão integrada de compras e cotações hospitalares, com integração fiscal (BioNFe), módulo de analytics (Bioanalytics), cobertura de OPMEs e módulo de planejamento (Plannexo). &
-    Foco principal no processo de compras, e não na previsão de demanda. Não utiliza Machine Learning e tem curva de adoção elevada. \\
+    Bionexo                                                                                                                                                                                                   &
+    Gestão integrada de compras e cotações hospitalares, com integração fiscal (BioNFe), módulo de analytics (Bioanalytics), cobertura de OPMEs e módulo de planejamento (Plannexo).                          &
+    Foco principal no processo de compras, e não na previsão de demanda. Não utiliza Machine Learning e tem curva de adoção elevada.                                                                                                                         \\
     \midrule
-    Slimstock                                                                                                                                                                                            &
-    Previsão de demanda com IA e dados históricos, com \textit{demand sensing} de curto prazo, planejamento colaborativo e otimização de estoques. &
-    Voltada ao varejo e à cadeia de suprimentos em geral, sem especialização hospitalar, e não cobre a classificação ABC de insumos de saúde. \\
+    Slimstock                                                                                                                                                                                                 &
+    Previsão de demanda com IA e dados históricos, com \textit{demand sensing} de curto prazo, planejamento colaborativo e otimização de estoques.                                                            &
+    Voltada ao varejo e à cadeia de suprimentos em geral, sem especialização hospitalar, e não cobre a classificação ABC de insumos de saúde.                                                                                                                \\
     \midrule
-    o9 Solutions                                                                                                                                                                                         &
-    \textit{Deep learning} automatizado para previsão de demanda, com a plataforma Digital Brain, planejamento colaborativo em tempo real e análise FVA. &
-    Plataforma enterprise de alta complexidade e custo elevado, voltada a grandes corporações e não específica para o setor hospitalar. \\
+    o9 Solutions                                                                                                                                                                                              &
+    \textit{Deep learning} automatizado para previsão de demanda, com a plataforma Digital Brain, planejamento colaborativo em tempo real e análise FVA.                                                      &
+    Plataforma enterprise de alta complexidade e custo elevado, voltada a grandes corporações e não específica para o setor hospitalar.                                                                                                                      \\
     \midrule
-    Projeto\newline Proposto &
+    Projeto\newline Proposto                                                                                                                                                                                  &
     Foco exclusivo em previsão de consumo hospitalar com Machine Learning, com classificação ABC dos itens, interface acessível para não técnicos, solução leve e de fácil adoção e exportação de relatórios. &
-    Projeto acadêmico sem módulos de compras ou de gestão de fornecedores, e dependente da qualidade dos dados históricos fornecidos. \\
+    Projeto acadêmico sem módulos de compras ou de gestão de fornecedores, e dependente da qualidade dos dados históricos fornecidos.                                                                                                                        \\
     \bottomrule
 \end{longtable}
 
@@ -912,17 +911,14 @@ Relatórios. Eles se apoiam em serviços transversais de segurança (JWT,
 envio de e-mail. O Módulo de Previsão aciona o Serviço de ML, que lê as
 séries de consumo tratado do banco de dados, avalia os algoritmos e grava o
 modelo treinado e as previsões. O diagrama é apresentado na
-Figura~\ref{fig:c4-componentes}, em uma página na horizontal.
+Figura~\ref{fig:c4-componentes}.
 
-% Página em paisagem: o diagrama é largo e fica legível na horizontal.
-\begin{landscape}
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\linewidth,height=0.82\textheight,keepaspectratio]{Imagens/c4/C4_Componentes.png}
+    \includegraphics[width=\textwidth]{Imagens/c4/C4_Componentes.png}
     \caption{Diagrama de Componentes C4 — estrutura interna da API REST (FastAPI).}
     \label{fig:c4-componentes}
 \end{figure}
-\end{landscape}
 
 % Garante que a figura girada saia antes da próxima seção.
 \FloatBarrier
@@ -934,7 +930,7 @@ tabelas de dados operacionais possuem o campo \texttt{empresa\_id} para
 garantir o isolamento completo entre as empresas cadastradas na
 plataforma. As tabelas e suas finalidades são descritas a seguir, e o
 diagrama de entidade-relacionamento é apresentado na
-Figura~\ref{fig:Entidade-Relacionamento}, em uma página na horizontal.
+Figura~\ref{fig:Entidade-Relacionamento}.
 
 \begin{itemize}
     \item \textbf{Cadastro e acesso.} \texttt{empresas} guarda os hospitais e a
@@ -960,15 +956,12 @@ Figura~\ref{fig:Entidade-Relacionamento}, em uma página na horizontal.
           rastreabilidade (RNF09).
 \end{itemize}
 
-% Página em paisagem: o diagrama é largo e fica legível na horizontal.
-\begin{landscape}
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\linewidth,height=0.82\textheight,keepaspectratio]{Imagens/diagramas/TCC-DER.png}
+    \includegraphics[width=\textwidth]{Imagens/diagramas/TCC-DER.png}
     \caption{Diagrama de Entidade-Relacionamento — estrutura de tabelas.}
     \label{fig:Entidade-Relacionamento}
 \end{figure}
-\end{landscape}
 
 % Garante que a figura girada saia antes da próxima seção.
 \FloatBarrier
@@ -1425,7 +1418,7 @@ domínio.
 
 \subsection{Testes Automatizados}
 
-O back-end possui 360 testes automatizados, escritos com pytest, que
+O back-end possui 374 testes automatizados, escritos com pytest, que
 cobrem as rotas da API, o pipeline de importação, a classificação ABC, os
 modelos de previsão, a exportação de relatórios e as regras de acesso. A
 cobertura é de 95\% das linhas, e o fluxo de integração contínua falha se
@@ -1433,10 +1426,9 @@ ela ficar abaixo de 75\%. Por padrão, os testes usam um banco SQLite em
 memória, e o fluxo de integração contínua também valida as migrações em um
 PostgreSQL real.
 
-\noindent{O front-end possui 177 testes, escritos com Vitest e Testing
+\noindent{O front-end possui 181 testes, escritos com Vitest e Testing
     Library, que cobrem as funções de apoio, a comunicação com a API e os
-    principais componentes e páginas. A cobertura é de 33,7\% das linhas, e o
-    mínimo exigido pela integração contínua é de 25\%.}
+    principais componentes e páginas. A cobertura é de 37\%.}
 
 \subsection{Análise Estática}
 

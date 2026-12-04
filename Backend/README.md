@@ -1,113 +1,122 @@
-# MedStock AI — Backend
+# MedStock-AI — Backend
 
-API de análise preditiva de consumo de insumos hospitalares, construída com **FastAPI + SQLAlchemy + PostgreSQL**. O sistema importa o histórico de consumo, classifica os itens (ABC/XYZ), treina modelos de séries temporais e gera previsões de demanda por item, além de dashboard e exportação de relatórios.
+API do MedStock-AI, construída com **FastAPI, SQLAlchemy e PostgreSQL**. Ela importa
+e trata o histórico de consumo dos hospitais, classifica os itens pela curva ABC,
+treina os modelos de previsão e entrega os dados do dashboard, as previsões e os
+relatórios. A visão geral do projeto está no [README da raiz](../README.md) e a
+documentação completa no [RFC](../RFC/RFC_MedStock_AI.pdf).
 
 ## Stack
 
-- **FastAPI** + **Uvicorn**
-- **SQLAlchemy** (ORM) + **PostgreSQL**, com **Alembic** para migrações
-- **JWT** (`python-jose`) para autenticação e **bcrypt** para hash de senha
-- **Pandas / NumPy** — pipeline de dados
-- **LightGBM / statsmodels / skforecast** — modelos de previsão
-- **reportlab / openpyxl** — exportação em PDF e Excel
-- **pytest / pytest-cov / respx** — testes e cobertura
+- **FastAPI**, **Uvicorn** e **Pydantic**
+- **SQLAlchemy** com **PostgreSQL 16** e **Alembic** para as migrações
+- **python-jose** (JWT) e **bcrypt** para autenticação e senhas
+- **Pandas** e **NumPy** no pipeline de dados
+- **Statsmodels** (ARIMA e Holt-Winters) e **LightGBM** (Random Forest e Gradient Boosting) nos modelos de previsão
+- **ReportLab** e **openpyxl** nos relatórios em PDF e Excel
+- **pytest** e **pytest-cov** nos testes
 
-## Funcionalidades
+## Rotas
 
-| Área | Rotas principais |
-|---|---|
-| **Autenticação** | `POST /auth/login`, `/auth/definir-senha`, `/auth/esqueci-senha`, `/auth/redefinir-senha`, `/auth/reenviar-ativacao` |
-| **Empresas / acesso** | solicitação pública de acesso (com rate limit), aprovação e gestão pelo super admin |
-| **Usuários** | gestão de usuários por empresa (isolamento de dados entre empresas) |
-| **Importação** | `POST /importacoes/upload` (CSV/Excel, processado em segundo plano), `GET /importacoes/` e `GET /importacoes/{id}` para acompanhar o status |
-| **Consulta** | `GET /itens/`, `GET /itens/{id}`, `GET /consumos/`, `GET /consumos/serie/{item_id}` (paginados) |
-| **Previsões (ML)** | `POST /previsoes/treinar`, `GET /previsoes/modelos`, `POST /previsoes/modelos/{id}/ativar`, `GET /previsoes/`, `GET /previsoes/itens-omitidos`, `GET /previsoes/status-treino` |
-| **Dashboard** | `GET /dashboard/resumo`, `/consumo-mensal`, `/consumo-por-local`, `/classificacao-abc`, `/abc-xyz`, `/top-itens` |
-| **Exportação** | `GET /exportacoes/previsoes\|consumo\|metricas?formato=pdf\|xlsx` |
-| **Sistema** | `GET /health` |
+Todas as rotas, com exemplos, estão no Swagger, em `http://localhost:8000/docs`
+(produção em https://api.medstock.com.br/docs).
 
-Documentação interativa (Swagger) em `http://localhost:8000/docs`.
+| Área | Prefixo | Principais rotas |
+|---|---|---|
+| Autenticação | `/auth` | `login`, `definir-senha`, `esqueci-senha`, `redefinir-senha`, `reenviar-ativacao` |
+| Hospitais e acesso | `/empresas` | solicitação pública de acesso (com limite de envios), aprovação, edição e desativação de hospitais pelo Super Admin |
+| Usuários | `/usuarios` | conta do próprio usuário (`/me`) e gestão dos usuários do hospital pelo Administrador |
+| Importação | `/importacoes` | `upload` de CSV ou Excel, nos modos incremental e completo e processado em segundo plano, e histórico |
+| Integração | `/integracoes` | chave de integração do hospital (gerar, consultar e revogar), envio de consumos pelo ERP com o cabeçalho `X-API-Key` e status do envio |
+| Consultas | `/itens`, `/consumos` | itens, consumos e série de um item, com paginação |
+| Dashboard | `/dashboard` | `resumo`, `opcoes-filtro`, `consumo-mensal`, `consumo-por-setor`, `classificacao-abc`, `previsao-proximo-mes`, `cobertura-previsao`, `abc-xyz` e `top-itens` |
+| Previsões | `/previsoes` | `treinar`, `status-treino`, `modelos` e reativação de um modelo, `resumo`, `mensal/{item_id}` e `itens-omitidos` |
+| Exportação | `/exportacoes` | `previsoes` e `consumo`, com `formato=pdf` ou `formato=xlsx` |
+| Sistema | `/health` | verificação de saúde (GET e HEAD), usada pelo Docker e pelo monitor externo |
 
-### Módulo de Machine Learning
+As rotas `previsoes/diaria/*` e `previsoes/analise-intermitencia` são de um
+protótipo de previsão diária que não é usado pelas telas.
 
-O pipeline de previsão vive em `app/services/ml/` e é o núcleo do trabalho:
+## Módulo de previsão
 
-- **Séries mensais por item**, com meses sem consumo preenchidos com zero (demanda intermitente é sinal, não dado faltante).
-- **Elegibilidade (RN06):** itens com menos de 3 meses de histórico ficam de fora do treino e são reportados em `/previsoes/itens-omitidos`.
-- **5 algoritmos:** SMA, SARIMA, Holt-Winters, Random Forest e Gradient Boosting.
-- **Validação walk-forward** (treino expansivo, sem vazamento temporal), comparando os algoritmos por MAPE, MAE e RMSE.
-- **Seleção por item:** cada item elegível é previsto pelo algoritmo de menor MAPE *para aquele item*; a escolha fica registrada no modelo ativo.
-- O treino roda em segundo plano (`BackgroundTasks`) e nunca dentro do request.
+O pipeline fica em [app/services/ml](app/services/ml).
+
+- **Séries mensais por item** ([treinamento.py](app/services/ml/treinamento.py)), com os meses sem consumo preenchidos com zero e estendidas até o último mês com dados do hospital.
+- **Elegibilidade** ([elegibilidade.py](app/services/ml/elegibilidade.py)). Itens com menos de 3 meses de histórico ficam fora do treino e são listados em `/previsoes/itens-omitidos`.
+- **Cinco algoritmos** ([estimadores.py](app/services/ml/estimadores.py)), cada um com um histórico mínimo. Média Móvel Simples a partir de 3 meses, Random Forest e Gradient Boosting a partir de 13, ARIMA e Holt-Winters a partir de 24.
+- **Validação walk-forward** ([validacao.py](app/services/ml/validacao.py)), com 3 dobras de 3 meses e treino expansivo, sem vazamento temporal. São calculados MAE, RMSE e MAPE ([metrics.py](app/services/ml/metrics.py)).
+- **Seleção por item.** Cada item recebe o algoritmo de **menor MAE** na validação. A escolha, as métricas e os valores previstos na validação ficam no modelo treinado.
+- **Geração das previsões** ([predicao.py](app/services/ml/predicao.py)) dos próximos 3 meses, de forma recursiva, com faixa de ±20%.
+- O treino roda em segundo plano (`BackgroundTasks`), fora da requisição, e o LightGBM usa um núcleo (`ML_THREADS`), para não disputar a CPU com a API.
 
 ## Pré-requisitos
 
-- [Docker Desktop](https://www.docker.com/products/docker-desktop/) (forma recomendada de rodar o projeto)
-- Python 3.12 ou superior (só necessário se for rodar/testar sem Docker)
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/), a forma recomendada de rodar o projeto
+- Python 3.14, só para rodar ou testar sem Docker
 
 ## Configuração (`.env`)
 
-Crie um arquivo `.env` dentro de `Backend/` com as seguintes variáveis:
+Copie o [.env.example](.env.example) para `.env`, dentro de `Backend/`, e preencha as variáveis.
 
 | Variável | Descrição |
 |---|---|
-| `DATABASE_URL` | String de conexão do PostgreSQL (ex: `postgresql+psycopg://postgres:SENHA@localhost:5432/medstock`) |
-| `TEST_DATABASE_URL` | *(opcional)* Banco usado pelos testes. Se ausente, a suíte usa SQLite em memória |
-| `SECRET_KEY` | Chave usada para assinar os tokens JWT |
-| `ALGORITHM` | Algoritmo do JWT (default `HS256`) |
-| `ACCESS_TOKEN_EXPIRE_MINUTES` | Validade do token de login, em minutos (default `60`) |
-| `DEFINIR_SENHA_TOKEN_EXPIRE_MINUTES` | Validade dos links de definição/redefinição de senha, em minutos (default `2880` = 48h) |
-| `FRONTEND_URL` | URL base do frontend, usada nos links de e-mail e no CORS (default `http://localhost:3000`) |
-| `SUPER_ADMIN_EMAIL` | E-mail do super admin criado automaticamente no primeiro start |
-| `SUPER_ADMIN_SENHA` | Senha do super admin criado automaticamente no primeiro start |
-| `EMAIL_REMETENTE` | E-mail usado para enviar as notificações (ex: Gmail) |
-| `SENHA_EMAIL` | Senha de app do e-mail remetente (no Gmail, precisa ser uma [senha de app](https://myaccount.google.com/apppasswords), não a senha normal da conta) |
-| `SMTP_HOST` / `SMTP_PORT` | Servidor SMTP (default `smtp.gmail.com:587`) |
-| `POSTGRES_PASSWORD` | Senha do usuário `postgres` — usada pelo `docker-compose.yml` para subir o banco (deve ser a mesma de `DATABASE_URL`) |
-| `DOMINIO` | *(produção)* Domínio usado pelo proxy Caddy para emitir o certificado HTTPS (default `localhost`) |
+| `DATABASE_URL` | Conexão do PostgreSQL, por exemplo `postgresql+psycopg://postgres:SENHA@localhost:5432/medstock` |
+| `POSTGRES_PASSWORD` | Senha do usuário `postgres`, usada pelo `docker-compose.yml` para subir o banco. Deve ser a mesma da `DATABASE_URL` |
+| `SECRET_KEY` | Chave que assina os tokens JWT |
+| `SUPER_ADMIN_EMAIL` e `SUPER_ADMIN_SENHA` | Conta do Super Admin, criada no primeiro start |
+| `EMAIL_REMETENTE` e `SENHA_EMAIL` | Conta que envia os e-mails. No Gmail, use uma [senha de app](https://myaccount.google.com/apppasswords) |
+| `SMTP_HOST` e `SMTP_PORT` | Servidor SMTP (padrão `smtp.gmail.com` e `587`) |
+| `AMBIENTE` | `desenvolvimento` (padrão) ou `producao`. Em produção, os logs saem em JSON, as mensagens de erro do banco omitem os valores e o CORS aceita só o front-end |
+| `FRONTEND_URL` | Endereço do front-end, usado nos links dos e-mails e no CORS (padrão `http://localhost:3000`) |
+| `CORS_ORIGINS_EXTRAS` | Origens extras liberadas no CORS, separadas por vírgula |
+| `UPLOAD_MAX_MB` | Tamanho máximo do arquivo importado (padrão `50`) |
+| `ML_THREADS` | Núcleos que o treino pode usar (padrão `1`) |
+| `ACCESS_TOKEN_EXPIRE_MINUTES` | Validade da sessão (padrão `60`) |
+| `DEFINIR_SENHA_TOKEN_EXPIRE_MINUTES` | Validade dos links de definição e de recuperação de senha (padrão `2880`, ou 48 horas) |
+| `TEST_DATABASE_URL` | Opcional. Banco usado pelos testes. Sem ele, os testes usam SQLite em memória |
 
-O `.env` nunca deve ser commitado (já está no `.gitignore`).
+O `.env` nunca deve ser commitado, e já está no `.gitignore`.
 
-## Rodando com Docker (recomendado)
+## Rodando com Docker
 
-Com o Docker Desktop aberto e o `.env` configurado:
+Com o Docker Desktop aberto e o `.env` preenchido:
 
 ```bash
 docker compose up --build -d
 ```
 
-Sobe três serviços:
-- **`db`**: PostgreSQL 16, com os dados persistidos em um volume nomeado (`postgres_data`).
-- **`api`**: aplicação FastAPI na porta `8000`. No start, o container roda `alembic upgrade head` (aplica as migrações) e sobe o Uvicorn.
-- **`proxy`**: Caddy como proxy reverso, com HTTPS automático (portas 80/443).
+Sobem três serviços.
 
-No primeiro start, o schema é criado pelas migrações e o usuário super admin é gerado a partir de `SUPER_ADMIN_EMAIL`/`SUPER_ADMIN_SENHA`.
+- **`db`**, o PostgreSQL 16, com os dados num volume (`postgres_data`).
+- **`api`**, na porta `8000`. No start, o container aplica as migrações (`alembic upgrade head`) e sobe o Uvicorn.
+- **`proxy`**, o Caddy, nas portas 80 e 443.
 
-Verifique se subiu corretamente:
+No primeiro start, a aplicação cria a conta do Super Admin. Para conferir se subiu:
+
 ```bash
 curl http://localhost:8000/health
 # {"status":"ok"}
 ```
 
-### Comandos úteis
-
 | Comando | Efeito |
 |---|---|
-| `docker compose up -d` | Sobe os serviços (sem rebuildar a imagem) |
-| `docker compose up --build -d` | Rebuilda a imagem da API e sobe os serviços — use depois de mudar `requirements.txt` ou o `Dockerfile` |
-| `docker compose logs -f api` | Acompanha os logs da API em tempo real |
-| `docker compose down` | Para os containers (mantém os dados do banco) |
-| `docker compose down -v` | Para os containers **e apaga os dados do banco** (reset completo) |
+| `docker compose up -d` | Sobe os serviços sem refazer a imagem |
+| `docker compose up --build -d` | Refaz a imagem da API e sobe. Use depois de mudar o `requirements.txt` ou o `Dockerfile` |
+| `docker compose logs -f api` | Acompanha os logs da API |
+| `docker compose down` | Para os containers e mantém os dados |
+| `docker compose down -v` | Para os containers **e apaga os dados do banco** |
 
 ## Migrações (Alembic)
 
-O schema é versionado com Alembic (pasta `alembic/`). Em Docker, as migrações são aplicadas automaticamente no start da API; localmente:
+A estrutura do banco é versionada na pasta [alembic](alembic). No Docker, as
+migrações são aplicadas no start da API. Fora dele:
 
 ```bash
-alembic upgrade head                               # aplica todas as migrações
-alembic revision --autogenerate -m "descricao"     # gera uma nova migração a partir dos modelos
+alembic upgrade head                              # aplica as migrações
+alembic revision --autogenerate -m "descricao"    # gera uma migração a partir dos modelos
 ```
 
-Por padrão o Alembic usa a `DATABASE_URL` do `.env`. É possível apontar para outro banco com a variável `ALEMBIC_DATABASE_URL`.
+O Alembic usa a `DATABASE_URL` do `.env`, ou a `ALEMBIC_DATABASE_URL`, se ela existir.
 
 ## Rodando sem Docker
 
@@ -119,24 +128,29 @@ alembic upgrade head
 uvicorn app.main:app --reload
 ```
 
-Nesse caso, `DATABASE_URL` no `.env` deve apontar para um PostgreSQL acessível localmente (`localhost`, não `db`).
+Nesse caso, a `DATABASE_URL` deve apontar para um PostgreSQL acessível em `localhost`.
 
-## Rodando os testes
-
-A suíte usa **SQLite em memória por padrão** — zero configuração, rápida e determinística. Cada teste recria o schema, e as chamadas de rede (feriados, SMTP) são mockadas, então nenhum e-mail real é enviado nem há dependência de serviços externos.
+## Testes
 
 ```bash
-pip install -r requirements.txt
-pytest                      # roda tudo com cobertura
-pytest -m "not lento"       # pula os testes que treinam modelos de verdade (mais rápido)
+pytest                    # todos os testes, com cobertura
+pytest -m "not lento"     # pula os testes que treinam modelos de verdade
 ```
 
-- **Cobertura:** o `pytest.ini` já exige cobertura mínima de **75%** (`--cov-fail-under=75`); o relatório HTML fica em `htmlcov/`. O projeto tem mais de 230 testes e cobertura acima de 90%.
-- **Marcador `lento`:** os poucos testes que treinam LightGBM/SARIMA de verdade são marcados com `@pytest.mark.lento`; a orquestração é testada com um estimador falso, mantendo a suíte rápida no dia a dia.
-- **Fidelidade com Postgres:** para rodar contra um PostgreSQL real (como no CI), defina `TEST_DATABASE_URL` apontando para o banco desejado — o `conftest` detecta e usa esse banco no lugar do SQLite.
+- São **374 testes**, com **95% de cobertura**. O `pytest.ini` exige no mínimo 75%, e o relatório HTML fica em `htmlcov/`.
+- Por padrão, os testes usam **SQLite em memória** e não dependem de serviços externos. O envio de e-mail é simulado.
+- Os testes que treinam LightGBM e Statsmodels de verdade são marcados com `@pytest.mark.lento`. A orquestração do treino é testada com um estimador falso, o que mantém a suíte rápida.
+- Para rodar contra um PostgreSQL real, defina `TEST_DATABASE_URL`.
 
-A suíte cobre o pipeline de importação, classificação ABC/XYZ, e-mail, autenticação e recuperação de senha, camada de consulta, o módulo de ML (features, métricas, elegibilidade, validação, treino e previsão), dashboard, exportação e rastreabilidade (logs).
+A suíte cobre o pipeline de importação, a API de integração, a classificação ABC e
+XYZ, a autenticação e as regras de acesso, as consultas, o módulo de previsão, o
+dashboard, a exportação e os logs.
 
 ## Integração contínua
 
-O workflow em `.github/workflows/ci.yml` roda a suíte com cobertura a cada push/PR na `main` e falha se a cobertura ficar abaixo de 75%.
+O fluxo [ci.yml](../.github/workflows/ci.yml) roda a cada pull request para a `dev`
+e a cada atualização da `dev` e da `main`. Ele executa os testes com cobertura,
+aplica e confere as migrações num PostgreSQL real e envia a cobertura ao
+SonarQube Cloud. A cada merge na `main`, o fluxo [cd.yml](../.github/workflows/cd.yml)
+publica a imagem da API no GitHub Container Registry, e o servidor a aplica
+sozinho.
