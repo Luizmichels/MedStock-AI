@@ -277,32 +277,32 @@ Este projeto partiu de uma ideia de implementar a previsão de consumo de insumo
 
 \begin{longtable}{>{\RaggedRight\arraybackslash}p{0.18\textwidth} >{\RaggedRight\arraybackslash}p{0.38\textwidth} >{\RaggedRight\arraybackslash}p{0.34\textwidth}}
     \toprule
-    \textbf{Solução}                                                                                                                                                                                     & \textbf{Pontos Fortes} & \textbf{Limitações} \\
+    \textbf{Solução}                                                                                                                                                                                          & \textbf{Pontos Fortes} & \textbf{Limitações} \\
     \midrule
     \endfirsthead
     \toprule
-    \textbf{Solução}                                                                                                                                                                                     & \textbf{Pontos Fortes} & \textbf{Limitações} \\
+    \textbf{Solução}                                                                                                                                                                                          & \textbf{Pontos Fortes} & \textbf{Limitações} \\
     \midrule
     \endhead
-    GTPlan                                                                                                                                                                                               &
-    Plataforma completa de gestão de suprimentos hospitalares, com planejamento colaborativo de demanda, suporte a VMI, gestão de OPME, integração com BI e marketplace de fornecedores. &
-    Solução enterprise de alto custo, que não utiliza modelos de Machine Learning para previsão de demanda e requer infraestrutura e equipe dedicada. \\
+    GTPlan                                                                                                                                                                                                    &
+    Plataforma completa de gestão de suprimentos hospitalares, com planejamento colaborativo de demanda, suporte a VMI, gestão de OPME, integração com BI e marketplace de fornecedores.                      &
+    Solução enterprise de alto custo, que não utiliza modelos de Machine Learning para previsão de demanda e requer infraestrutura e equipe dedicada.                                                                                                        \\
     \midrule
-    Bionexo                                                                                                                                                                                              &
-    Gestão integrada de compras e cotações hospitalares, com integração fiscal (BioNFe), módulo de analytics (Bioanalytics), cobertura de OPMEs e módulo de planejamento (Plannexo). &
-    Foco principal no processo de compras, e não na previsão de demanda. Não utiliza Machine Learning e tem curva de adoção elevada. \\
+    Bionexo                                                                                                                                                                                                   &
+    Gestão integrada de compras e cotações hospitalares, com integração fiscal (BioNFe), módulo de analytics (Bioanalytics), cobertura de OPMEs e módulo de planejamento (Plannexo).                          &
+    Foco principal no processo de compras, e não na previsão de demanda. Não utiliza Machine Learning e tem curva de adoção elevada.                                                                                                                         \\
     \midrule
-    Slimstock                                                                                                                                                                                            &
-    Previsão de demanda com IA e dados históricos, com \textit{demand sensing} de curto prazo, planejamento colaborativo e otimização de estoques. &
-    Voltada ao varejo e à cadeia de suprimentos em geral, sem especialização hospitalar, e não cobre a classificação ABC de insumos de saúde. \\
+    Slimstock                                                                                                                                                                                                 &
+    Previsão de demanda com IA e dados históricos, com \textit{demand sensing} de curto prazo, planejamento colaborativo e otimização de estoques.                                                            &
+    Voltada ao varejo e à cadeia de suprimentos em geral, sem especialização hospitalar, e não cobre a classificação ABC de insumos de saúde.                                                                                                                \\
     \midrule
-    o9 Solutions                                                                                                                                                                                         &
-    \textit{Deep learning} automatizado para previsão de demanda, com a plataforma Digital Brain, planejamento colaborativo em tempo real e análise FVA. &
-    Plataforma enterprise de alta complexidade e custo elevado, voltada a grandes corporações e não específica para o setor hospitalar. \\
+    o9 Solutions                                                                                                                                                                                              &
+    \textit{Deep learning} automatizado para previsão de demanda, com a plataforma Digital Brain, planejamento colaborativo em tempo real e análise FVA.                                                      &
+    Plataforma enterprise de alta complexidade e custo elevado, voltada a grandes corporações e não específica para o setor hospitalar.                                                                                                                      \\
     \midrule
-    Projeto\newline Proposto &
+    Projeto\newline Proposto                                                                                                                                                                                  &
     Foco exclusivo em previsão de consumo hospitalar com Machine Learning, com classificação ABC dos itens, interface acessível para não técnicos, solução leve e de fácil adoção e exportação de relatórios. &
-    Projeto acadêmico sem módulos de compras ou de gestão de fornecedores, e dependente da qualidade dos dados históricos fornecidos. \\
+    Projeto acadêmico sem módulos de compras ou de gestão de fornecedores, e dependente da qualidade dos dados históricos fornecidos.                                                                                                                        \\
     \bottomrule
 \end{longtable}
 
@@ -532,7 +532,7 @@ e gerencia os hospitais da plataforma.
     \rf{RF11}{O sistema deve permitir que o Administrador retreine manualmente os modelos a partir de novos dados históricos, mantendo o registro das versões de modelo e dos resultados obtidos. A reativação de uma versão anterior é disponibilizada pela API.}
     \rf{RF12}{O sistema deve exibir uma mensagem informativa no Dashboard quando não houver dados importados, orientando o usuário a realizar a primeira importação.}
     \rf{RF13}{O sistema deve permitir que o Super Admin cadastre, edite e desative empresas (hospitais).}
-    \rf{RF14}{O sistema deve exibir na tela de login um botão de interesse, permitindo que um hospital informe o nome do responsável, o e-mail, o nome do hospital, o endereço, a cidade e a UF.}
+    \rf{RF14}{O sistema deve exibir na tela de login um botão de interesse, permitindo que um hospital informe o nome do responsável, o e-mail, o nome do hospital, o CNPJ, o endereço, a cidade e a UF. Na aprovação, o CNPJ é copiado para o cadastro do hospital, e um CNPJ já cadastrado impede a aprovação.}
     \rf{RF15}{O sistema deve permitir que o Super Admin visualize, aprove ou rejeite solicitações de acesso recebidas. A aprovação cadastra o hospital e o seu primeiro Administrador.}
     \rf{RF16}{O sistema deve garantir isolamento total dos dados entre empresas, assegurando que usuários de uma empresa não acessem dados de outra.}
 \end{longtable}
@@ -783,7 +783,7 @@ Tela exclusiva do Super Admin. Apresenta no topo quatro indicadores, com o total
 \end{figure}
 
 \paragraph{Solicitação de Acesso}
-Tela pública acessível a partir da tela de Login, destinada a instituições interessadas em utilizar a plataforma. O formulário solicita o nome do responsável pelo contato, o e-mail, o nome da instituição, o endereço, a cidade e a UF. Após o envio, a solicitação é registrada no sistema com status \textbf{Pendente} e fica disponível para análise na tela de Gestão de Hospitais do Super Admin. Para evitar abuso do formulário público, cada endereço IP pode enviar no máximo cinco solicitações por minuto.
+Tela pública acessível a partir da tela de Login, destinada a instituições interessadas em utilizar a plataforma. O formulário solicita o nome do responsável pelo contato, o e-mail, o nome da instituição, o CNPJ, o endereço, a cidade e a UF. O CNPJ é aceito com ou sem pontuação e gravado sempre no formato 00.000.000/0000-00. Após o envio, a solicitação é registrada no sistema com status \textbf{Pendente} e fica disponível para análise na tela de Gestão de Hospitais do Super Admin. Para evitar abuso do formulário público, cada endereço IP pode enviar no máximo cinco solicitações por minuto.
 
 \textit{Ações principais:} preencher dados da instituição e enviar solicitação de acesso.
 
@@ -910,22 +910,27 @@ Relatórios. Eles se apoiam em serviços transversais de segurança (JWT,
 \textit{hash} de senhas e limite de requisições), de logs estruturados e de
 envio de e-mail. O Módulo de Previsão aciona o Serviço de ML, que lê as
 séries de consumo tratado do banco de dados, avalia os algoritmos e grava o
-modelo treinado e as previsões.
+modelo treinado e as previsões. O diagrama é apresentado na
+Figura~\ref{fig:c4-componentes}.
 
-\begin{figure}[p]
+\begin{figure}[H]
     \centering
-    \includegraphics[width=0.82\textheight,angle=90]{Imagens/c4/C4_Componentes.png}
+    \includegraphics[width=\textwidth]{Imagens/c4/C4_Componentes.png}
     \caption{Diagrama de Componentes C4 — estrutura interna da API REST (FastAPI).}
     \label{fig:c4-componentes}
 \end{figure}
 
+% Garante que a figura girada saia antes da próxima seção.
+\FloatBarrier
 \subsection{Modelo de Dados}
 
 O sistema utiliza um banco de dados relacional PostgreSQL, organizado em
 14 tabelas, cuja estrutura é versionada por migrações do Alembic. Todas as
 tabelas de dados operacionais possuem o campo \texttt{empresa\_id} para
 garantir o isolamento completo entre as empresas cadastradas na
-plataforma. As tabelas e suas finalidades são descritas a seguir.
+plataforma. As tabelas e suas finalidades são descritas a seguir, e o
+diagrama de entidade-relacionamento é apresentado na
+Figura~\ref{fig:Entidade-Relacionamento}.
 
 \begin{itemize}
     \item \textbf{Cadastro e acesso.} \texttt{empresas} guarda os hospitais e a
@@ -951,13 +956,15 @@ plataforma. As tabelas e suas finalidades são descritas a seguir.
           rastreabilidade (RNF09).
 \end{itemize}
 
-\begin{figure}[p]
+\begin{figure}[H]
     \centering
-    \includegraphics[width=0.82\textheight,angle=90]{Imagens/diagramas/TCC-DER.png}
+    \includegraphics[width=\textwidth]{Imagens/diagramas/TCC-DER.png}
     \caption{Diagrama de Entidade-Relacionamento — estrutura de tabelas.}
     \label{fig:Entidade-Relacionamento}
 \end{figure}
 
+% Garante que a figura girada saia antes da próxima seção.
+\FloatBarrier
 \subsection{Principais Componentes}
 
 O sistema é organizado em módulos com responsabilidades bem definidas,
@@ -1411,7 +1418,7 @@ domínio.
 
 \subsection{Testes Automatizados}
 
-O back-end possui 360 testes automatizados, escritos com pytest, que
+O back-end possui 374 testes automatizados, escritos com pytest, que
 cobrem as rotas da API, o pipeline de importação, a classificação ABC, os
 modelos de previsão, a exportação de relatórios e as regras de acesso. A
 cobertura é de 95\% das linhas, e o fluxo de integração contínua falha se
@@ -1419,10 +1426,9 @@ ela ficar abaixo de 75\%. Por padrão, os testes usam um banco SQLite em
 memória, e o fluxo de integração contínua também valida as migrações em um
 PostgreSQL real.
 
-\noindent{O front-end possui 177 testes, escritos com Vitest e Testing
+\noindent{O front-end possui 181 testes, escritos com Vitest e Testing
     Library, que cobrem as funções de apoio, a comunicação com a API e os
-    principais componentes e páginas. A cobertura é de 33,7\% das linhas, e o
-    mínimo exigido pela integração contínua é de 25\%.}
+    principais componentes e páginas. A cobertura é de 37\%.}
 
 \subsection{Análise Estática}
 
